@@ -1,0 +1,137 @@
+package com.ecom.cartmanagementservice.service;
+
+import com.ecom.cartmanagementservice.client.OrderClient;
+import com.ecom.cartmanagementservice.dto.CartDTO;
+import com.ecom.cartmanagementservice.dto.OrderItemDTO;
+import com.ecom.cartmanagementservice.dto.ResponseDTO;
+import com.ecom.cartmanagementservice.exception.CartAlreadyExistsException;
+import com.ecom.cartmanagementservice.exception.CartNotFoundException;
+import com.ecom.cartmanagementservice.exception.OrderItemNotFoundException;
+import com.ecom.cartmanagementservice.model.Cart;
+import com.ecom.cartmanagementservice.model.OrderItem;
+import com.ecom.cartmanagementservice.repository.CartRepository;
+import com.ecom.cartmanagementservice.repository.OrderItemRepository;
+import lombok.AllArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class CartManagementServiceIMPL implements CartManagementService{
+    @Autowired
+    private CartRepository cartRepository;
+
+    @Autowired
+    private OrderItemRepository orderItemRepository;
+
+    @Autowired
+    private ModelMapper mapper;
+
+    @Autowired
+    private OrderClient orderClient;
+
+    @Override
+    public ResponseDTO createCart(UUID customerId) throws CartAlreadyExistsException {
+        ResponseDTO responseDTO = new ResponseDTO();
+        Cart cart1 = cartRepository.findByUserId(customerId);
+        if(cart1 != null){
+            throw new CartAlreadyExistsException("Cart already exists", HttpStatus.BAD_REQUEST);
+        }else{
+            Cart cart = new Cart();
+            cart.setUserId(customerId);
+            cart.setOrderItemList(new ArrayList<>());
+            cartRepository.save(cart);
+            responseDTO.setMessage("Cart created successfully");
+            responseDTO.setData(cart);
+            responseDTO.setStatus(HttpStatus.OK);
+            responseDTO.setTimestamp(LocalDateTime.now());
+            return responseDTO;
+        }
+    }
+
+    @Override
+    public ResponseDTO getCart(UUID customerId) throws CartNotFoundException {
+        ResponseDTO responseDTO = new ResponseDTO();
+        Cart cart = cartRepository.findByUserId(customerId);
+        if(cart == null){
+            throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
+        }else{
+            // convert to DTO
+            List<OrderItemDTO> oidl = cart.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
+            CartDTO cartDTO = mapper.map(cart,CartDTO.class);
+            cartDTO.setOrderItemList(oidl);
+
+            responseDTO.setMessage("Fetched cart successfully");
+            responseDTO.setData(cartDTO);
+            responseDTO.setStatus(HttpStatus.OK);
+            responseDTO.setTimestamp(LocalDateTime.now());
+            return responseDTO;
+        }
+    }
+
+    @Override
+    public ResponseDTO addItemToCart(UUID customerId, OrderItemDTO itemDTO) throws CartNotFoundException {
+        ResponseDTO responseDTO = new ResponseDTO();
+        Cart cart = cartRepository.findByUserId(customerId);
+        if(cart == null){
+            throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
+        }else{
+            OrderItem orderItem = mapper.map(itemDTO,OrderItem.class);
+            List<OrderItem> list = cart.getOrderItemList();
+            list.add(orderItem);
+            cart.setOrderItemList(list);
+            cart = cartRepository.save(cart);
+
+            // convert to DTO
+            List<OrderItemDTO> oidl = cart.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
+            CartDTO cartDTO = mapper.map(cart,CartDTO.class);
+            cartDTO.setOrderItemList(oidl);
+
+            responseDTO.setMessage("Updated cart successfully");
+            responseDTO.setData(cartDTO);
+            responseDTO.setStatus(HttpStatus.OK);
+            responseDTO.setTimestamp(LocalDateTime.now());
+            return responseDTO;
+        }
+    }
+
+    @Override
+    public ResponseDTO removeItemFromCart(UUID customerId, UUID OrderItemId) throws CartNotFoundException, OrderItemNotFoundException {
+        ResponseDTO responseDTO = new ResponseDTO();
+        Cart cart = cartRepository.findByUserId(customerId);
+        if(cart == null){
+            throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
+        }else{
+            OrderItem orderItem = orderItemRepository.findById(OrderItemId).orElseThrow(()->new OrderItemNotFoundException("Unable to find order item",HttpStatus.BAD_REQUEST));
+            List<OrderItem> list = cart.getOrderItemList();
+            list.remove(orderItem);
+            cart.setOrderItemList(list);
+            cart = cartRepository.save(cart);
+
+            // convert to DTO
+            List<OrderItemDTO> oidl = cart.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
+            CartDTO cartDTO = mapper.map(cart,CartDTO.class);
+            cartDTO.setOrderItemList(oidl);
+
+
+            responseDTO.setMessage("Updated cart successfully");
+            responseDTO.setData(cartDTO);
+            responseDTO.setStatus(HttpStatus.OK);
+            responseDTO.setTimestamp(LocalDateTime.now());
+            return responseDTO;
+        }
+    }
+
+    @Override
+    public ResponseDTO orderItems(UUID customerId) throws CartNotFoundException {
+        ResponseEntity<ResponseDTO> response = orderClient.Order();
+        return response.getBody();
+    }
+}

@@ -1,0 +1,238 @@
+package com.ecommerce.UserManagementService.service.impl;
+
+import com.ecommerce.UserManagementService.dto.ResponseDTO;
+import com.ecommerce.UserManagementService.dto.UserDTO;
+import com.ecommerce.UserManagementService.dto.UserLoginDTO;
+import com.ecommerce.UserManagementService.dto.UserRegistrationDTO;
+import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
+import com.ecommerce.UserManagementService.exception.UserNotFoundException;
+import com.ecommerce.UserManagementService.model.Role;
+import com.ecommerce.UserManagementService.model.UserPrincipal;
+import com.ecommerce.UserManagementService.model.Users;
+import com.ecommerce.UserManagementService.repository.UserRepository;
+import com.ecommerce.UserManagementService.service.JWTService;
+import com.ecommerce.UserManagementService.service.UserService;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+@Service
+public class EComUserService implements UserService {
+
+    @Autowired
+    private UserRepository repo;
+
+    @Autowired
+    private ModelMapper mapper;
+
+    @Autowired
+    private BCryptPasswordEncoder encoder;
+
+    @Autowired
+    private JWTService jwtService;
+
+    @Autowired
+    private AuthenticationManager authManager;
+
+
+
+    @Override
+    public ResponseDTO registerUser(UserRegistrationDTO user) throws UserAlreadyExistsException {
+        ResponseDTO response = new ResponseDTO();
+        Users user1 = repo.findByEmail(user.getEmail());
+        Users user2 = repo.findByPhone(user.getPhone());
+        if(user1 != null || user2 != null){
+            throw new UserAlreadyExistsException("User already exists", HttpStatus.BAD_REQUEST);
+        }else{
+            user.setPassword(encoder.encode(user.getPassword()));
+            Users newUser = mapper.map(user,Users.class);
+            newUser.setCreatedAt(LocalDateTime.now());
+            newUser.setRole(Role.USER);
+            newUser = repo.save(newUser);
+            response.setMessage("User added successfully");
+            response.setData(mapper.map(newUser, UserDTO.class));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+        }
+        return response;
+    }
+
+    @Override
+    public ResponseDTO registerAdmin(UserRegistrationDTO user) throws UserAlreadyExistsException {
+        ResponseDTO response = new ResponseDTO();
+        Users user1 = repo.findByEmail(user.getEmail());
+        Users user2 = repo.findByPhone(user.getPhone());
+        if(user1 != null || user2 != null){
+            throw new UserAlreadyExistsException("User already exists", HttpStatus.BAD_REQUEST);
+        }else{
+            user.setPassword(encoder.encode(user.getPassword()));
+            Users newUser = mapper.map(user,Users.class);
+            newUser.setCreatedAt(LocalDateTime.now());
+            newUser.setRole(Role.ADMIN);
+            newUser = repo.save(newUser);
+            response.setMessage("Admin added successfully");
+            response.setData(mapper.map(newUser, UserDTO.class));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+        }
+        return response;
+    }
+
+    @Override
+    public ResponseDTO getUserInfo(String email) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Users user1 = repo.findByEmail(email);
+        if(user1 == null){
+            throw new UserNotFoundException("User Not found", HttpStatus.NOT_FOUND);
+        }else{
+            response.setMessage("User details fetched successfully");
+            response.setData(mapper.map(user1, UserDTO.class));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+        }
+        return response;
+    }
+
+    @Override
+    public ResponseDTO loginUser(UserLoginDTO user) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
+        Role r = repo.getRoleFromEmail(user.getEmail());
+        System.out.println(r);
+        if (authentication.isAuthenticated() && r.equals(Role.USER)) {
+            response.setMessage("Login successful");
+            response.setData(jwtService.generateToken(user.getEmail()));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        } else {
+            response.setMessage("Login Failed");
+            response.setStatus(HttpStatus.BAD_REQUEST);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        }
+    }
+
+    @Override
+    public ResponseDTO loginAdmin(UserLoginDTO user) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
+        Role r = repo.getRoleFromEmail(user.getEmail());
+        if (authentication.isAuthenticated() && r.equals(Role.ADMIN)) {
+            response.setMessage("Login successful");
+            response.setData(jwtService.generateToken(user.getEmail()));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        } else {
+            response.setMessage("Login Failed");
+            response.setStatus(HttpStatus.BAD_REQUEST);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        }
+    }
+
+    @Override
+    public ResponseDTO updateFirstName(String email, String firstName) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Users user = repo.findByEmail(email);
+        if(user == null){
+            throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
+        }
+        else{
+            repo.updateFirstName(email,firstName);
+            response.setMessage("First Name updated successfully");
+            response.setData(repo.findByEmail(email));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        }
+    }
+
+    @Override
+    public ResponseDTO updateLastName(String email, String lastName) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Users user = repo.findByEmail(email);
+        if(user == null){
+            throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
+        }
+        else{
+            int x = repo.updateLastName(email,lastName);
+            response.setMessage("Last Name updated successfully");
+            response.setData(repo.findByEmail(email));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        }
+    }
+
+    @Override
+    public ResponseDTO updatePhoneNumber(String email, Long phone) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Users user = repo.findByEmail(email);
+        if(user == null){
+            throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
+        }
+        else{
+            repo.updatePhone(email,phone);
+            response.setMessage("Phone updated successfully");
+            response.setData(repo.findByEmail(email));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        }
+    }
+
+    @Override
+    public ResponseDTO updatePassword(String email, String password) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Users user = repo.findByEmail(email);
+        if(user == null){
+            throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
+        }
+        else{
+            repo.updatePassword(email, encoder.encode(password));
+            response.setMessage("Password updated successfully");
+            response.setData(repo.findByEmail(email));
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        }
+    }
+
+    @Override
+    public ResponseDTO deleteUser(String email, String password) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        Users user = repo.findByEmail(email);
+        if(user == null){
+            throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
+        }else{
+            String pass = encoder.encode(password);
+            if(pass.equals(user.getPassword())){
+                String message = "User profile for "+user.getEmail()+ " is deleted";
+                repo.delete(user);
+                response.setMessage(message);
+                response.setStatus(HttpStatus.OK);
+                response.setTimestamp(LocalDateTime.now());
+                return response;
+            }else{
+                response.setMessage("Incorrect password");
+                response.setStatus(HttpStatus.BAD_REQUEST);
+                response.setTimestamp(LocalDateTime.now());
+                return response;
+            }
+        }
+    }
+
+
+}
