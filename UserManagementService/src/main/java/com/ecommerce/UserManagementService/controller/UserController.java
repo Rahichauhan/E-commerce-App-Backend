@@ -75,6 +75,7 @@ public class UserController {
     }
 
     @DeleteMapping("/delete-user")
+
     public ResponseEntity<ResponseDTO> deleteUser(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException {
         ResponseDTO responseDTO = userService.deleteUser(user.getEmail(), user.getPassword());
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());

@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @FeignClient(name = "order",url = "http://localhost:8081")
 public interface OrderClient {
-
     @GetMapping("/order")
     public ResponseEntity<ResponseDTO> Order();
 }
