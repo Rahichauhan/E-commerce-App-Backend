@@ -8,6 +8,7 @@
         <option value="$PROJECT_DIR$/MyStub2/pom.xml" />
         <option value="$PROJECT_DIR$/UserManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/CartManagementService/pom.xml" />
+        <option value="$PROJECT_DIR$/inventoryManagementService/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">
