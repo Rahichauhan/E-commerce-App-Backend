@@ -1,6 +1,4 @@
 package com.ecom.cartmanagementservice.service;
-
-import com.ecom.cartmanagementservice.client.OrderClient;
 import com.ecom.cartmanagementservice.dto.CartDTO;
 import com.ecom.cartmanagementservice.dto.OrderItemDTO;
 import com.ecom.cartmanagementservice.dto.ResponseDTO;
@@ -33,9 +31,6 @@ public class CartManagementServiceIMPL implements CartManagementService{
 
     @Autowired
     private ModelMapper mapper;
-
-    @Autowired
-    private OrderClient orderClient;
 
     @Override
     public ResponseDTO createCart(UUID customerId) throws CartAlreadyExistsException {
@@ -130,12 +125,6 @@ public class CartManagementServiceIMPL implements CartManagementService{
 
             return responseDTO;
         }
-    }
-
-    @Override
-    public ResponseDTO orderItems(UUID customerId) throws CartNotFoundException {
-        ResponseEntity<ResponseDTO> response = orderClient.Order();
-        return response.getBody();
     }
 
     @Override

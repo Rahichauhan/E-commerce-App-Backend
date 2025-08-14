@@ -46,12 +46,6 @@ public class CartController {
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
-    @PostMapping("/order-items/{uid}")
-    public ResponseEntity<ResponseDTO> orderItems(@PathVariable UUID uid) throws CartNotFoundException {
-        ResponseDTO responseDTO = service.orderItems(uid);
-        return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
-    }
-
     @PutMapping("/update-item/{uid}/{item}/{count}")
     public ResponseEntity<ResponseDTO> updateCartItem(@PathVariable UUID uid,@PathVariable UUID item,@PathVariable int count) throws Exception {
         ResponseDTO responseDTO = service.updateItemCount(uid,item,count);
