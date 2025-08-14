@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
-@FeignClient(name = "cart",url = "http://localhost:8081")
+@FeignClient(name = "cart",url = "http://localhost:8081",path="/cart")
 public interface CartClient {
 
     @PostMapping("/create-cart/{uid}")
@@ -26,4 +26,8 @@ public interface CartClient {
 
     @PostMapping("/order-items/{uid}")
     public ResponseEntity<ResponseDTO> orderItems(@PathVariable UUID uid);
+
+    @PutMapping("/update-item/{uid}/{item}/{count}")
+    public ResponseEntity<ResponseDTO> updateCartItem(@PathVariable UUID uid,@PathVariable UUID item,@PathVariable int count);
+
 }

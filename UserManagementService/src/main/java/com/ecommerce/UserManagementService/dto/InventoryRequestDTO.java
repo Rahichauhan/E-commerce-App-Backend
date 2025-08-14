@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class InventoryRequestDTO {
-    @NotNull(message = "Product ID is required")
+
     private UUID productId;
 
     @NotBlank(message = "Product name is required")

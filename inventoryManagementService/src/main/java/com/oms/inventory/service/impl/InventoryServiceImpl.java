@@ -23,13 +23,11 @@ public class InventoryServiceImpl implements InventoryService {
     @Override
     public InventoryResponseDTO addInventory(InventoryRequestDTO dto) {
         Inventory inventory = new Inventory();
-        inventory.setProductId(dto.getProductId());
         inventory.setProductName(dto.getProductName());
         inventory.setProductDesc(dto.getProductDesc());
         inventory.setQuantityAvailable(dto.getQuantityAvailable());
         inventory.setPrice(dto.getPrice());
         inventory.setLastUpdated(LocalDate.now());
-
         return mapToResponseDTO(inventoryRepository.save(inventory));
     }
 

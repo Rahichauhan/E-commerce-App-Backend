@@ -13,8 +13,8 @@ import java.util.UUID;
 
 @RestController
 @Validated
+
 @RequestMapping("/api/inventory")
-@CrossOrigin(origins = "http://localhost:5173")
 public class InventoryController {
     @Autowired
     private InventoryClient inventoryClient;

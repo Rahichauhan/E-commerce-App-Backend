@@ -16,5 +16,6 @@ public interface CartManagementService {
     public ResponseDTO addItemToCart(UUID customerId, OrderItemDTO itemDTO) throws CartNotFoundException;
     public ResponseDTO removeItemFromCart(UUID customerId, UUID OrderItemId) throws CartNotFoundException, OrderItemNotFoundException;
     public ResponseDTO orderItems(UUID customerId) throws CartNotFoundException;
+    public ResponseDTO updateItemCount(UUID customerId, UUID OrderItemId, int count) throws Exception;
 
 }

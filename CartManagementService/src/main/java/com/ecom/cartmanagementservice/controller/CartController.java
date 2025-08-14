@@ -14,8 +14,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
-@RestController()
+@RestController
 @Validated
+@RequestMapping("/cart")
 public class CartController {
 
     @Autowired
@@ -40,7 +41,7 @@ public class CartController {
     }
 
     @PutMapping("/remove-item/{uid}/{item}")
-    public ResponseEntity<ResponseDTO> removeFromCart(@PathVariable UUID uid,@PathVariable UUID item ) throws CartNotFoundException, OrderItemNotFoundException {
+    public ResponseEntity<ResponseDTO> removeFromCart(@PathVariable UUID uid,@PathVariable UUID item) throws CartNotFoundException, OrderItemNotFoundException {
         ResponseDTO responseDTO = service.removeItemFromCart(uid,item);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
@@ -48,6 +49,12 @@ public class CartController {
     @PostMapping("/order-items/{uid}")
     public ResponseEntity<ResponseDTO> orderItems(@PathVariable UUID uid) throws CartNotFoundException {
         ResponseDTO responseDTO = service.orderItems(uid);
+        return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
+    }
+
+    @PutMapping("/update-item/{uid}/{item}/{count}")
+    public ResponseEntity<ResponseDTO> updateCartItem(@PathVariable UUID uid,@PathVariable UUID item,@PathVariable int count) throws Exception {
+        ResponseDTO responseDTO = service.updateItemCount(uid,item,count);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 }

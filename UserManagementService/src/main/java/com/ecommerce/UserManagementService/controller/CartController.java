@@ -14,6 +14,7 @@ import java.util.UUID;
 
 @RestController
 @Validated
+@RequestMapping("/cart")
 public class CartController {
 
     @Autowired
@@ -22,14 +23,6 @@ public class CartController {
     @GetMapping("/info")
     public String getinfo(){
         return "Running";
-    }
-
-
-    @PostMapping("/create-cart/{uid}")
-    @PreAuthorize("hasAuthority('USER')")
-    public ResponseEntity<ResponseDTO> createCart(@PathVariable UUID uid){
-        System.out.println("Inside controller");
-        return client.createCart(uid);
     }
 
     @GetMapping("/get-cart/{uid}")
@@ -46,7 +39,7 @@ public class CartController {
 
     @PutMapping("/remove-item/{uid}/{item}")
     @PreAuthorize("hasAuthority('USER')")
-    public ResponseEntity<ResponseDTO> removeFromCart(@PathVariable UUID uid,@PathVariable UUID item ){
+    public ResponseEntity<ResponseDTO> removeFromCart(@PathVariable UUID uid,@PathVariable UUID item){
         return client.removeFromCart(uid,item);
     }
 
@@ -54,6 +47,12 @@ public class CartController {
     @PreAuthorize("hasAuthority('USER')")
     public ResponseEntity<ResponseDTO> orderItems(@PathVariable UUID uid) {
         return client.orderItems(uid);
+    }
+
+    @PutMapping("/update-item/{uid}/{item}/{count}")
+    @PreAuthorize("hasAuthority('USER')")
+    public ResponseEntity<ResponseDTO> updateCartItem(@PathVariable UUID uid,@PathVariable UUID item,@PathVariable int count) throws Exception {
+       return client.updateCartItem(uid,item,count);
     }
 
 }

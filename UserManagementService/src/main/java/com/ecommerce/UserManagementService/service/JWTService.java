@@ -1,5 +1,6 @@
 package com.ecommerce.UserManagementService.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -18,19 +19,23 @@ import java.util.Map;
 import java.util.function.Function;
 @Service
 public class JWTService {
-    private String secretkey = "";
+    @Value("${secret.key.name}")
+    private String secretkey;
 
     public JWTService() {
-        try {
-            KeyGenerator keyGen = KeyGenerator.getInstance("HmacSHA256");
-            SecretKey sk = keyGen.generateKey();
-            secretkey = Base64.getEncoder().encodeToString(sk.getEncoded());
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
-        }
+        // Used for generating random keys every time the server is rebooted.
+//        try {
+//            KeyGenerator keyGen = KeyGenerator.getInstance("HmacSHA256");
+//            SecretKey sk = keyGen.generateKey();
+//            secretkey = Base64.getEncoder().encodeToString(sk.getEncoded());
+//            System.out.println(secretkey);
+//        } catch (NoSuchAlgorithmException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 
     public String generateToken(String username) {
+        System.out.println(secretkey);
         Map<String, Object> claims = new HashMap<>();
         return Jwts.builder()
                 .claims()

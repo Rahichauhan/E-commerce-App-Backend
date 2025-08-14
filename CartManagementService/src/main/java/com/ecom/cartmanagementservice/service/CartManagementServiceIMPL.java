@@ -113,18 +113,21 @@ public class CartManagementServiceIMPL implements CartManagementService{
             List<OrderItem> list = cart.getOrderItemList();
             list.remove(orderItem);
             cart.setOrderItemList(list);
-            cart = cartRepository.save(cart);
+            Cart cart1 = cartRepository.save(cart);
 
             // convert to DTO
-            List<OrderItemDTO> oidl = cart.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
-            CartDTO cartDTO = mapper.map(cart,CartDTO.class);
+            List<OrderItemDTO> oidl = cart1.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
+            CartDTO cartDTO = mapper.map(cart1,CartDTO.class);
             cartDTO.setOrderItemList(oidl);
 
 
+            orderItemRepository.delete(orderItem);
             responseDTO.setMessage("Updated cart successfully");
             responseDTO.setData(cartDTO);
             responseDTO.setStatus(HttpStatus.OK);
             responseDTO.setTimestamp(LocalDateTime.now());
+            System.out.println("Removed successfully");
+
             return responseDTO;
         }
     }
@@ -133,5 +136,26 @@ public class CartManagementServiceIMPL implements CartManagementService{
     public ResponseDTO orderItems(UUID customerId) throws CartNotFoundException {
         ResponseEntity<ResponseDTO> response = orderClient.Order();
         return response.getBody();
+    }
+
+    @Override
+    public ResponseDTO updateItemCount(UUID customerId, UUID OrderItemId, int count) throws Exception {
+        ResponseDTO responseDTO = new ResponseDTO();
+        Cart cart = cartRepository.findByUserId(customerId);
+
+        OrderItem item = orderItemRepository.findById(OrderItemId).orElseThrow(() -> new OrderItemNotFoundException("Unable to find order item",HttpStatus.BAD_REQUEST));
+        long cnt = cart.getOrderItemList().stream().filter((i)-> i.getId().equals(item.getId())).count();
+        if(cnt < 1){
+            throw  new OrderItemNotFoundException("Unable to find order item: Item does not belong to the user",HttpStatus.BAD_REQUEST);
+        }
+        if(count <= 0){
+            throw new Exception("Item Count cannt be less than or equal to 0");
+        }
+        else{
+            orderItemRepository.updateOrderItemQuantity(count,item.getId());
+        }
+        responseDTO = getCart(customerId);
+        responseDTO.setMessage("Data updated successfully");
+        return responseDTO;
     }
 }

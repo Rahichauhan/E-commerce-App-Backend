@@ -2,6 +2,7 @@ package com.ecom.cartmanagementservice.repository;
 
 import com.ecom.cartmanagementservice.model.Cart;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.UUID;
 

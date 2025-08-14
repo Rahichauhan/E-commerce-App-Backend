@@ -1,5 +1,6 @@
 package com.ecommerce.UserManagementService.service.impl;
 
+import com.ecommerce.UserManagementService.clients.CartClient;
 import com.ecommerce.UserManagementService.dto.ResponseDTO;
 import com.ecommerce.UserManagementService.dto.UserDTO;
 import com.ecommerce.UserManagementService.dto.UserLoginDTO;
@@ -15,6 +16,7 @@ import com.ecommerce.UserManagementService.service.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -44,7 +46,8 @@ public class EComUserService implements UserService {
     @Autowired
     private AuthenticationManager authManager;
 
-
+    @Autowired
+    private CartClient cartClient;
 
     @Override
     public ResponseDTO registerUser(UserRegistrationDTO user) throws UserAlreadyExistsException {
@@ -59,6 +62,7 @@ public class EComUserService implements UserService {
             newUser.setCreatedAt(LocalDateTime.now());
             newUser.setRole(Role.USER);
             newUser = repo.save(newUser);
+            ResponseEntity<ResponseDTO> responseDTO2 = cartClient.createCart(newUser.getId());
             response.setMessage("User added successfully");
             response.setData(mapper.map(newUser, UserDTO.class));
             response.setStatus(HttpStatus.OK);

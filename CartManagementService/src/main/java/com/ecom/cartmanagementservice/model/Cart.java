@@ -25,6 +25,7 @@ public class Cart {
     private UUID userId;
 
     @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(nullable = false)
     private List<OrderItem> orderItemList;
 
 }
