@@ -9,7 +9,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="CartManagementService" />
       </profile>
-      <profile name="Annotation profile for Shipment-Management-Service" enabled="true">
+      <profile name="Annotation profile for OrderService" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -18,10 +18,11 @@
         </processorPath>
         <module name="Shipment-Management-Service" />
         <module name="UserManagementService" />
+        <module name="InventorymanagementService" />
+        <module name="OrderService" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="InventorymanagementService" target="24" />
       <module name="MyStub2" target="24" />
     </bytecodeTargetLevel>
   </component>
@@ -30,6 +31,7 @@
       <module name="CartManagementService" options="-parameters" />
       <module name="InventorymanagementService" options="-parameters" />
       <module name="MyStub2" options="-parameters" />
+      <module name="OrderService" options="-parameters" />
       <module name="Shipment-Management-Service" options="-parameters" />
       <module name="UserManagementService" options="-parameters" />
     </option>
