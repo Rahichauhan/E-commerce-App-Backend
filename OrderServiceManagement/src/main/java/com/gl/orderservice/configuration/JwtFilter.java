@@ -2,7 +2,8 @@ package com.gl.orderservice.configuration;
 
 
 
-import com.example.sms.service.JWTService;
+
+import com.gl.orderservice.service.JWTService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
