@@ -7,12 +7,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.security.core.userdetails.UserDetails;
-
-
-import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
-import java.security.NoSuchAlgorithmException;
-import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -34,9 +29,9 @@ public class JWTService {
 //        }
     }
 
-    public String generateToken(String username) {
-        System.out.println(secretkey);
+    public String generateToken(String username,String auth) {
         Map<String, Object> claims = new HashMap<>();
+        claims.put("auth",auth);
         return Jwts.builder()
                 .claims()
                 .add(claims)
@@ -73,7 +68,16 @@ public class JWTService {
 
     public boolean validateToken(String token, UserDetails userDetails) {
         final String userName = extractUserName(token);
-        return (userName.equals(userDetails.getUsername()) && !isTokenExpired(token));
+        try {
+            Jwts.parser()
+                    .setSigningKey(getKey())
+                    .build()
+                    .parseClaimsJws(token);
+            return (userName.equals(userDetails.getUsername()) && !isTokenExpired(token)); // Signature is valid
+        } catch (Exception e) {
+            // Log the exception for debugging (e.g., SignatureException, ExpiredJwtException)
+            return false; // Signature is invalid or token is expired/malformed
+        }
     }
 
     private boolean isTokenExpired(String token) {

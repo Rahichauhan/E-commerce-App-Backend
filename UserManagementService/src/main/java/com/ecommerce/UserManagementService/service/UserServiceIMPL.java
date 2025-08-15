@@ -1,18 +1,12 @@
-package com.ecommerce.UserManagementService.service.impl;
+package com.ecommerce.UserManagementService.service;
 
 import com.ecommerce.UserManagementService.clients.CartClient;
-import com.ecommerce.UserManagementService.dto.ResponseDTO;
-import com.ecommerce.UserManagementService.dto.UserDTO;
-import com.ecommerce.UserManagementService.dto.UserLoginDTO;
-import com.ecommerce.UserManagementService.dto.UserRegistrationDTO;
+import com.ecommerce.UserManagementService.dto.*;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
 import com.ecommerce.UserManagementService.model.Role;
-import com.ecommerce.UserManagementService.model.UserPrincipal;
 import com.ecommerce.UserManagementService.model.Users;
 import com.ecommerce.UserManagementService.repository.UserRepository;
-import com.ecommerce.UserManagementService.service.JWTService;
-import com.ecommerce.UserManagementService.service.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,16 +14,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
-public class EComUserService implements UserService {
+public class UserServiceIMPL implements UserService {
 
     @Autowired
     private UserRepository repo;
@@ -115,7 +106,7 @@ public class EComUserService implements UserService {
         System.out.println(r);
         if (authentication.isAuthenticated() && r.equals(Role.USER)) {
             response.setMessage("Login successful");
-            response.setData(jwtService.generateToken(user.getEmail()));
+            response.setData(jwtService.generateToken(user.getEmail(),Role.USER.toString()));
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;
@@ -134,7 +125,7 @@ public class EComUserService implements UserService {
         Role r = repo.getRoleFromEmail(user.getEmail());
         if (authentication.isAuthenticated() && r.equals(Role.ADMIN)) {
             response.setMessage("Login successful");
-            response.setData(jwtService.generateToken(user.getEmail()));
+            response.setData(jwtService.generateToken(user.getEmail(),Role.ADMIN.toString()));
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;
@@ -235,6 +226,34 @@ public class EComUserService implements UserService {
                 response.setTimestamp(LocalDateTime.now());
                 return response;
             }
+        }
+    }
+
+    @Override
+    public ResponseDTO verifyUser(String userEmail,String authority) throws UserNotFoundException {
+        ResponseDTO response = new ResponseDTO();
+        VerificationDTO verificationDTO = new VerificationDTO();
+        Users user = repo.findByEmail(userEmail);
+        Role r = repo.getRoleFromEmail(userEmail);
+        System.out.println(r);
+        if (user != null && r.toString().equals(authority)) {
+            verificationDTO.setUserEmail(userEmail);
+            verificationDTO.setRole(r.toString());
+            verificationDTO.setStatus(HttpStatus.OK);
+            response.setMessage("User verified");
+            response.setData(verificationDTO);
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
+        } else {
+            verificationDTO.setUserEmail(userEmail);
+            verificationDTO.setStatus(HttpStatus.UNAUTHORIZED);
+            verificationDTO.setRole(r.toString());
+            response.setMessage("User Not verified");
+            response.setData(verificationDTO);
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
         }
     }
 

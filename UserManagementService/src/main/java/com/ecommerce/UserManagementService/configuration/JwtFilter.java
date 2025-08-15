@@ -2,7 +2,6 @@ package com.ecommerce.UserManagementService.configuration;
 
 import com.ecommerce.UserManagementService.service.EComUserDetailService;
 import com.ecommerce.UserManagementService.service.JWTService;
-import com.ecommerce.UserManagementService.service.impl.EComUserService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

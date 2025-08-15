@@ -9,11 +9,9 @@ import com.ecommerce.UserManagementService.exception.UserNotFoundException;
 import com.ecommerce.UserManagementService.model.Role;
 import com.ecommerce.UserManagementService.model.Users;
 import com.ecommerce.UserManagementService.repository.UserRepository;
-import com.ecommerce.UserManagementService.service.UserService;
-import com.ecommerce.UserManagementService.service.impl.EComUserService;
+import com.ecommerce.UserManagementService.service.UserServiceIMPL;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -22,7 +20,6 @@ import org.modelmapper.ModelMapper;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.UUID;
@@ -47,7 +44,7 @@ public class UserTests {
     private CartClient cartClient;
 
     @InjectMocks
-    private EComUserService service;
+    private UserServiceIMPL service;
 
     @Test
     public void testAddUser() throws UserAlreadyExistsException {

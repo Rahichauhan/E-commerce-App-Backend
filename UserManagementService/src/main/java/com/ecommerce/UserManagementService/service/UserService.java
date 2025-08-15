@@ -19,4 +19,5 @@ public interface UserService {
     public ResponseDTO updatePhoneNumber(String email,Long phone) throws UserNotFoundException;
     public ResponseDTO updatePassword(String email,String password) throws UserNotFoundException;
     public ResponseDTO deleteUser(String email,String password) throws UserNotFoundException;
+    public ResponseDTO verifyUser(String userEmail,String authority) throws UserNotFoundException;
 }
