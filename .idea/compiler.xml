@@ -9,14 +9,14 @@
         <outputRelativeToContentRoot value="true" />
         <module name="CartManagementService" />
       </profile>
-      <profile name="Annotation profile for UserManagementService" enabled="true">
+      <profile name="Annotation profile for Shipment-Management-Service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
         </processorPath>
+        <module name="Shipment-Management-Service" />
         <module name="UserManagementService" />
       </profile>
     </annotationProcessing>
@@ -30,6 +30,7 @@
       <module name="CartManagementService" options="-parameters" />
       <module name="InventorymanagementService" options="-parameters" />
       <module name="MyStub2" options="-parameters" />
+      <module name="Shipment-Management-Service" options="-parameters" />
       <module name="UserManagementService" options="-parameters" />
     </option>
   </component>

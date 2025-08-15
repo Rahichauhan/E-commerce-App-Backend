@@ -1,6 +1,6 @@
 package com.ecommerce.UserManagementService.service;
 
-import com.ecommerce.UserManagementService.clients.CartClient;
+import com.ecommerce.UserManagementService.client.CartClient;
 import com.ecommerce.UserManagementService.dto.*;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
