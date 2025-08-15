@@ -35,9 +35,6 @@ public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     ApplicationContext context;
 
-    @Value("${secret.auth.key.name}")
-    private String authkey;
-
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException, IOException {
         String authHeader = request.getHeader("Authorization");
