@@ -18,4 +18,7 @@ public interface InventoryClient {
 
     @PutMapping("api/inventory/decrease/{productId}")
     void decreaseQuantity(@PathVariable UUID productId, @RequestParam int quantity);
+
+    @PutMapping("api/inventory/increase/{inventoryId}")
+    void increaseQuantity(@PathVariable UUID inventoryId, @RequestParam int quantity);
 }
