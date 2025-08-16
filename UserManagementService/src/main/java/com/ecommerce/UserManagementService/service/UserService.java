@@ -17,7 +17,7 @@ public interface UserService {
     public ResponseDTO updateFirstName(String email,String firstName) throws UserNotFoundException;
     public ResponseDTO updateLastName(String email,String lastName) throws UserNotFoundException;
     public ResponseDTO updatePhoneNumber(String email,Long phone) throws UserNotFoundException;
-    public ResponseDTO updatePassword(String email,String password) throws UserNotFoundException;
+    public ResponseDTO updatePassword(String email,String oldPassword,String newPassword) throws UserNotFoundException;
     public ResponseDTO deleteUser(String email,String password) throws UserNotFoundException;
     public ResponseDTO verifyUser(String userEmail,String authority) throws UserNotFoundException;
 }

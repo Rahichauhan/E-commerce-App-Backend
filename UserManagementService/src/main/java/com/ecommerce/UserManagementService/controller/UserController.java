@@ -2,6 +2,7 @@ package com.ecommerce.UserManagementService.controller;
 
 import com.ecommerce.UserManagementService.dto.ResponseDTO;
 import com.ecommerce.UserManagementService.dto.UserLoginDTO;
+import com.ecommerce.UserManagementService.dto.UserPasswordUpdateDTO;
 import com.ecommerce.UserManagementService.dto.UserRegistrationDTO;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
@@ -10,6 +11,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -48,39 +50,39 @@ public class UserController {
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
-    @GetMapping("/get-user-info")
+    @GetMapping("/user/get-user-info")
     public ResponseEntity<ResponseDTO> getUserInfo(@RequestParam @Email(message = "Please enter a valid email") String email) throws UserNotFoundException {
         ResponseDTO responseDTO = userService.getUserInfo(email);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
-    @PutMapping("/update-first-name/{email}")
+    @PutMapping("/user/update-first-name/{email}")
     @PreAuthorize("hasAuthority('USER')")
-    public ResponseEntity<ResponseDTO> updateUserFname(@PathVariable @Email(message = "Please enter a valid email") String email,@RequestParam String fname) throws UserNotFoundException {
+    public ResponseEntity<ResponseDTO> updateUserFname(@PathVariable @Email(message = "Please enter a valid email") String email,@RequestParam @NotBlank(message = "Name cannot be blank") String fname) throws UserNotFoundException {
         ResponseDTO responseDTO = userService.updateFirstName(email,fname);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
-    @PutMapping("/update-last-name/{email}")
+    @PutMapping("/user/update-last-name/{email}")
     @PreAuthorize("hasAuthority('USER')")
-    public ResponseEntity<ResponseDTO> updateUserLname(@PathVariable @Email(message = "Please enter a valid email") String email,@RequestParam String lname) throws UserNotFoundException {
+    public ResponseEntity<ResponseDTO> updateUserLname(@PathVariable @Email(message = "Please enter a valid email") String email,@RequestParam @NotBlank(message = "Name cannot be blank") String lname) throws UserNotFoundException {
         ResponseDTO responseDTO = userService.updateLastName(email,lname);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
-    @PutMapping("/update-phone/{email}")
+    @PutMapping("/user/update-phone/{email}")
     @PreAuthorize("hasAuthority('USER')")
     public ResponseEntity<ResponseDTO> updatePhone(@PathVariable @Email(message = "Please enter a valid email") String email, @RequestParam @Min(value = 1000000000L) @Max(value = 9999999999L) Long phone) throws UserNotFoundException {
         ResponseDTO responseDTO = userService.updatePhoneNumber(email,phone);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
-    @PutMapping("/update-password")
+    @PutMapping("/user/update-password")
     @PreAuthorize("hasAuthority('USER')")
-    public ResponseEntity<ResponseDTO> updatePassword(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException {
-        ResponseDTO responseDTO = userService.updatePassword(user.getEmail(), user.getPassword());
+    public ResponseEntity<ResponseDTO> updatePassword(@RequestBody @Valid UserPasswordUpdateDTO user) throws UserNotFoundException {
+        ResponseDTO responseDTO = userService.updatePassword(user.getEmail(), user.getOldPassword(),user.getNewPassword());
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
-    @DeleteMapping("/delete-user")
+    @DeleteMapping("/user/delete-user")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<ResponseDTO> deleteUser(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException {
         ResponseDTO responseDTO = userService.deleteUser(user.getEmail(), user.getPassword());
