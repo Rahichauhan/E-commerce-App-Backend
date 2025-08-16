@@ -36,7 +36,6 @@ public class CartController {
     }
 
     @PostMapping("/create-cart/{uid}")
-    @PreAuthorize("hasAuthority('USER')")
     public ResponseEntity<ResponseDTO> createCart(@PathVariable UUID uid) throws CartAlreadyExistsException {
         ResponseDTO responseDTO = service.createCart(uid);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());

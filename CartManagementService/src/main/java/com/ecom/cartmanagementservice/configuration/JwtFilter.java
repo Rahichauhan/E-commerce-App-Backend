@@ -47,7 +47,7 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         if (SecurityContextHolder.getContext().getAuthentication() == null) {
-            if (jwtService.validateToken(token,jwtService.extractUserAuthority(token))) {
+            if (token != null && jwtService.validateToken(token,jwtService.extractUserAuthority(token))) {
                 Collection<? extends GrantedAuthority> authorities = Collections.singleton(new SimpleGrantedAuthority(jwtService.extractUserAuthority(token)));
                 System.out.println("Token Validated");
 //                BearerTokenAuthenticationToken authToken =  new BearerTokenAuthenticationToken(token);

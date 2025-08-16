@@ -53,6 +53,7 @@ public class UserServiceIMPL implements UserService {
             newUser.setCreatedAt(LocalDateTime.now());
             newUser.setRole(Role.USER);
             newUser = repo.save(newUser);
+
             ResponseEntity<ResponseDTO> responseDTO2 = cartClient.createCart(newUser.getId());
             response.setMessage("User added successfully");
             response.setData(mapper.map(newUser, UserDTO.class));
@@ -213,26 +214,18 @@ public class UserServiceIMPL implements UserService {
     }
 
     @Override
-    public ResponseDTO deleteUser(String email, String password) throws UserNotFoundException {
+    public ResponseDTO deleteUser(String email) throws UserNotFoundException {
         ResponseDTO response = new ResponseDTO();
         Users user = repo.findByEmail(email);
         if(user == null){
             throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
         }else{
-            String pass = encoder.encode(password);
-            if(pass.equals(user.getPassword())){
                 String message = "User profile for "+user.getEmail()+ " is deleted";
                 repo.delete(user);
                 response.setMessage(message);
                 response.setStatus(HttpStatus.OK);
                 response.setTimestamp(LocalDateTime.now());
                 return response;
-            }else{
-                response.setMessage("Incorrect password");
-                response.setStatus(HttpStatus.BAD_REQUEST);
-                response.setTimestamp(LocalDateTime.now());
-                return response;
-            }
         }
     }
 

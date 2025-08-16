@@ -3,41 +3,22 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile default="true" name="Default" enabled="true" />
-      <profile name="Maven default annotation processors profile" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <module name="CartManagementService" />
-      </profile>
-<<<<<<< HEAD
-      <profile name="Annotation profile for inventory" enabled="true">
-=======
-      <profile name="Annotation profile for OrderService" enabled="true">
->>>>>>> 93a67ec98de5a915c74f2149368c2afe3f06b366
+      <profile name="Annotation profile for Shipment-Management-Service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
         </processorPath>
-        <module name="Shipment-Management-Service" />
-        <module name="UserManagementService" />
-        <module name="InventorymanagementService" />
-<<<<<<< HEAD
-=======
         <module name="OrderService" />
->>>>>>> 93a67ec98de5a915c74f2149368c2afe3f06b366
+        <module name="Shipment-Management-Service" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="MyStub2" target="24" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="CartManagementService" options="-parameters" />
       <module name="InventorymanagementService" options="-parameters" />
-      <module name="MyStub2" options="-parameters" />
       <module name="OrderService" options="-parameters" />
       <module name="Shipment-Management-Service" options="-parameters" />
       <module name="UserManagementService" options="-parameters" />
