@@ -164,9 +164,16 @@ public class OrderServiceImpl implements OrderService {
             throw new InvalidOrderOperationException("Cannot cancel order as it is already " + order.getOrderStatus());
         }
 
+        // increasing product quantity on cancellation
+        for (OrderItem i: order.getItems()) {
+            inventoryService.increaseQuantity(i.getInventoryId(), i.getQuantity());
+        }
+
         order.setOrderStatus(OrderStatus.CANCELLED);
         orderRepository.save(order);
         OrderResponseDTO response = dtoMapper.convertToDto(order, OrderResponseDTO.class);
+
+        // cancelling shipment
         shipmentService.cancelShipment(orderId);
 
         return buildResponse("Order and shipment cancelled successfully", response, HttpStatus.OK);
