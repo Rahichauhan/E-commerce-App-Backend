@@ -189,14 +189,21 @@ public class UserServiceIMPL implements UserService {
     }
 
     @Override
-    public ResponseDTO updatePassword(String email, String password) throws UserNotFoundException {
+    public ResponseDTO updatePassword(String email, String oldPassword,String newPassowrd) throws UserNotFoundException {
         ResponseDTO response = new ResponseDTO();
         Users user = repo.findByEmail(email);
         if(user == null){
             throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
         }
         else{
-            repo.updatePassword(email, encoder.encode(password));
+            if(!encoder.matches(oldPassword, user.getPassword())){
+                response.setMessage("Old Password incorrect");
+                response.setData(repo.findByEmail(email));
+                response.setStatus(HttpStatus.NOT_ACCEPTABLE);
+                response.setTimestamp(LocalDateTime.now());
+                return response;
+            }
+            repo.updatePassword(email, encoder.encode(newPassowrd));
             response.setMessage("Password updated successfully");
             response.setData(repo.findByEmail(email));
             response.setStatus(HttpStatus.OK);
