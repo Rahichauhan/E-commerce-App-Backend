@@ -1,0 +1,422 @@
+17-Aug-2025 17:57:16 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 17:57:16 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 17:57:17 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 17:57:17 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 17:57:17 INFO - Finished Spring Data repository scanning in 44 ms. Found 1 JPA repository interface.
+17-Aug-2025 17:57:18 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 17:57:18 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 17:57:18 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 17:57:18 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 17:57:18 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 17:57:18 INFO - HikariPool-1 - Starting...
+17-Aug-2025 17:57:19 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@663622b1
+17-Aug-2025 17:57:19 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 17:57:19 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 17:57:19 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 17:57:19 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 17:57:20 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 17:57:20 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 17:57:20 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 17:57:20 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 17:57:22 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 17:57:22 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 17:57:22 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:01:57 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:01:58 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:01:58 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:01:59 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:01:59 INFO - Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:01:59 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:01:59 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:01:59 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:01:59 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:02:00 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:02:00 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:02:00 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@23954300
+17-Aug-2025 18:02:00 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:02:00 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:02:01 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:02:01 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:02:01 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:02:01 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:02:01 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:02:02 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:02:03 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:02:03 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:02:03 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:02:58 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:02:58 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:02:58 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:02:59 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:02:59 INFO - Finished Spring Data repository scanning in 50 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:02:59 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:03:00 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:03:00 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:03:00 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:03:00 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:03:00 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:03:00 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1be52113
+17-Aug-2025 18:03:00 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:03:00 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:03:01 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:03:01 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:03:01 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:03:02 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:03:02 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:03:02 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:03:03 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:03:03 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:03:03 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:04:22 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:04:22 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:04:22 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:04:23 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:04:23 INFO - Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:04:23 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:04:23 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:04:24 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:04:24 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:04:24 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:04:24 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:04:24 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@23954300
+17-Aug-2025 18:04:24 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:04:24 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:04:25 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:04:25 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:04:25 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:04:26 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:04:26 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:04:26 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:04:27 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:04:27 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:04:27 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:06:50 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:06:50 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:06:51 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:06:51 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:06:52 INFO - Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:06:52 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:06:52 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:06:52 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:06:52 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:06:52 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:06:52 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:06:53 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@516b84d1
+17-Aug-2025 18:06:53 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:06:53 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:06:53 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:06:53 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:06:54 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:06:54 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:06:54 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:06:54 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:06:56 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:06:56 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:06:56 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:11:36 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:11:36 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:11:36 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:11:37 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:11:37 INFO - Finished Spring Data repository scanning in 49 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:11:37 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:11:38 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:11:38 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:11:38 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:11:38 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:11:38 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:11:38 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@54caeadc
+17-Aug-2025 18:11:38 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:11:38 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:11:39 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:11:39 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:11:39 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:11:40 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:11:40 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:11:40 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:11:41 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:11:42 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:11:42 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:14:46 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:14:46 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:14:47 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:14:47 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:14:47 INFO - Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:14:48 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:14:48 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:14:48 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:14:48 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:14:48 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:14:48 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:14:49 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@15c1b543
+17-Aug-2025 18:14:49 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:14:49 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:14:49 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:14:49 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:14:50 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:14:50 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:14:50 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:14:50 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:14:52 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:14:52 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:14:52 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:18:53 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:18:53 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:18:54 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:18:54 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:18:54 INFO - Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:18:55 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:18:55 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:18:55 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:18:55 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:18:55 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:18:55 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:18:55 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6aae82cc
+17-Aug-2025 18:18:55 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:18:56 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:18:56 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:18:56 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:18:57 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:18:57 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:18:57 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:18:57 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:18:59 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:18:59 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:18:59 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:20:41 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:20:41 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:20:41 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:20:42 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:20:42 INFO - Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:20:42 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:20:43 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:20:43 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:20:43 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:20:43 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:20:43 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:20:43 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7f64bd7
+17-Aug-2025 18:20:43 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:20:43 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:20:44 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:20:44 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:20:44 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:20:45 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:20:45 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:20:45 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:20:47 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:20:47 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:20:47 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:21:12 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:21:12 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:21:12 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:21:13 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:21:13 INFO - Finished Spring Data repository scanning in 54 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:21:13 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:21:14 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:21:14 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:21:14 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:21:14 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:21:14 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:21:14 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3a0e7f89
+17-Aug-2025 18:21:14 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:21:14 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:21:15 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:21:15 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:21:15 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:21:16 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:21:16 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:21:16 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:21:17 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:21:17 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:21:17 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:23:15 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:23:15 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:23:16 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:23:17 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:23:17 INFO - Finished Spring Data repository scanning in 49 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:23:17 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:23:17 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:23:17 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:23:17 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:23:18 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:23:18 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:23:18 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@40b01718
+17-Aug-2025 18:23:18 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:23:18 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:23:19 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:23:19 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:23:19 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:23:20 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:23:20 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:23:20 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:23:22 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:23:22 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:23:22 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:24:08 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:24:08 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:24:09 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:24:10 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:24:10 INFO - Finished Spring Data repository scanning in 68 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:24:10 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:24:11 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:24:11 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:24:12 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:24:12 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:24:12 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:24:13 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@15c1b543
+17-Aug-2025 18:24:13 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:24:13 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:24:14 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:24:14 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:24:14 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:24:15 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:24:15 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:24:15 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:24:17 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:24:17 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:24:17 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 18:32:26 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 18:32:26 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 18:32:27 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 18:32:28 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 18:32:28 INFO - Finished Spring Data repository scanning in 45 ms. Found 1 JPA repository interface.
+17-Aug-2025 18:32:28 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 18:32:28 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 18:32:28 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 18:32:28 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 18:32:29 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 18:32:29 INFO - HikariPool-1 - Starting...
+17-Aug-2025 18:32:29 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@42b500aa
+17-Aug-2025 18:32:29 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 18:32:29 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 18:32:30 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 18:32:30 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:32:30 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 18:32:31 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 18:32:31 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 18:32:31 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 18:32:33 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 18:32:33 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 18:32:33 INFO - HikariPool-1 - Shutdown completed.
+17-Aug-2025 20:15:57 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsSuccess]: UserTestsSuccess does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 20:15:57 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsSuccess
+17-Aug-2025 20:15:58 INFO - HV000001: Hibernate Validator 8.0.2.Final
+17-Aug-2025 20:15:59 INFO - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17-Aug-2025 20:15:59 INFO - Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interface.
+17-Aug-2025 20:15:59 INFO - BeanFactory id=4cd07641-d63e-3019-89dc-8359e8692750
+17-Aug-2025 20:15:59 INFO - HHH000204: Processing PersistenceUnitInfo [name: default]
+17-Aug-2025 20:15:59 INFO - HHH000412: Hibernate ORM core version 6.6.22.Final
+17-Aug-2025 20:15:59 INFO - HHH000026: Second-level cache disabled
+17-Aug-2025 20:15:59 INFO - No LoadTimeWeaver setup: ignoring JPA class transformer
+17-Aug-2025 20:15:59 INFO - HikariPool-1 - Starting...
+17-Aug-2025 20:16:00 INFO - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@63d66761
+17-Aug-2025 20:16:00 INFO - HikariPool-1 - Start completed.
+17-Aug-2025 20:16:00 INFO - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+17-Aug-2025 20:16:00 INFO - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+17-Aug-2025 20:16:00 INFO - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 20:16:01 INFO - Hibernate is in classpath; If applicable, HQL parser will be used.
+17-Aug-2025 20:16:01 INFO - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+17-Aug-2025 20:16:01 WARN - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+17-Aug-2025 20:16:01 WARN - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+17-Aug-2025 20:16:03 INFO - Could not detect default configuration classes for test class [com.ecommerce.UserManagementService.UserTestsFailure]: UserTestsFailure does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17-Aug-2025 20:16:03 INFO - Found @SpringBootConfiguration com.ecommerce.UserManagementService.UserManagementServiceApplication for test class com.ecommerce.UserManagementService.UserTestsFailure
+17-Aug-2025 20:16:03 INFO - Closing JPA EntityManagerFactory for persistence unit 'default'
+17-Aug-2025 20:16:03 INFO - HikariPool-1 - Shutdown initiated...
+17-Aug-2025 20:16:03 INFO - HikariPool-1 - Shutdown completed.
