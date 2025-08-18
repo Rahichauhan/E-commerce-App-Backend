@@ -92,7 +92,6 @@ public class UserTestsSuccess {
         user.setEmail(email);
         user.setFirstName(newFName);
 
-
         when(mapper.map(user,UserDTO.class)).thenReturn(modelMapper.map(user,UserDTO.class));
         when(repository.updateFirstName(email,newFName)).thenReturn(1);
         when(repository.findByEmail(email)).thenReturn(user);

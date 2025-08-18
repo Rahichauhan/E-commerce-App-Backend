@@ -70,6 +70,29 @@ public class CartManagementServiceIMPL implements CartManagementService{
     }
 
     @Override
+    public ResponseDTO emptyCart(UUID customerId) throws CartNotFoundException {
+        ResponseDTO responseDTO = new ResponseDTO();
+        Cart cart = cartRepository.findByUserId(customerId);
+        if(cart == null){
+            throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
+        }else{
+            List<OrderItem> list = new ArrayList<>(cart.getOrderItemList());
+
+            list.stream().forEach(item->orderItemRepository.delete(item));
+
+            Cart cart1 = cartRepository.findByUserId(customerId);
+            List<OrderItemDTO> oidl = cart.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
+            CartDTO cartDTO = mapper.map(cart,CartDTO.class);
+            cartDTO.setOrderItemList(oidl);
+            responseDTO.setMessage("Cart Cleared successfully");
+            responseDTO.setData(cart1);
+            responseDTO.setStatus(HttpStatus.OK);
+            responseDTO.setTimestamp(LocalDateTime.now());
+            return responseDTO;
+        }
+    }
+
+    @Override
     public ResponseDTO addItemToCart(UUID customerId, OrderItemDTO itemDTO) throws CartNotFoundException {
         ResponseDTO responseDTO = new ResponseDTO();
         Cart cart = cartRepository.findByUserId(customerId);
