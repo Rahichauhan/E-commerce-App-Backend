@@ -1,11 +1,13 @@
 package com.ecommerce.UserManagementService;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
-@SpringBootTest
+@Suite
+@SelectClasses({
+       UserTestsSuccess.class,
+       UserTestsFailure.class
+})
 class UserManagementServiceApplicationTests {
 
 }

@@ -148,7 +148,7 @@ public class UserServiceIMPL implements UserService {
         else{
             repo.updateFirstName(email,firstName);
             response.setMessage("First Name updated successfully");
-            response.setData(repo.findByEmail(email));
+            response.setData(mapper.map(repo.findByEmail(email),UserDTO.class));
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;
@@ -165,7 +165,7 @@ public class UserServiceIMPL implements UserService {
         else{
             int x = repo.updateLastName(email,lastName);
             response.setMessage("Last Name updated successfully");
-            response.setData(repo.findByEmail(email));
+            response.setData(mapper.map(repo.findByEmail(email),UserDTO.class));
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;
@@ -182,7 +182,7 @@ public class UserServiceIMPL implements UserService {
         else{
             repo.updatePhone(email,phone);
             response.setMessage("Phone updated successfully");
-            response.setData(repo.findByEmail(email));
+            response.setData(mapper.map(repo.findByEmail(email),UserDTO.class));
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;
@@ -206,7 +206,7 @@ public class UserServiceIMPL implements UserService {
             }
             repo.updatePassword(email, encoder.encode(newPassowrd));
             response.setMessage("Password updated successfully");
-            response.setData(repo.findByEmail(email));
+            response.setData(mapper.map(repo.findByEmail(email),UserDTO.class));
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;

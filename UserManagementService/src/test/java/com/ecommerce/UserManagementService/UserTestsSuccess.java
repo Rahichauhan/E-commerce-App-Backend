@@ -4,6 +4,7 @@ import com.ecommerce.UserManagementService.clients.CartClient;
 import com.ecommerce.UserManagementService.dto.ResponseDTO;
 import com.ecommerce.UserManagementService.dto.UserDTO;
 import com.ecommerce.UserManagementService.dto.UserRegistrationDTO;
+import com.ecommerce.UserManagementService.dto.VerificationDTO;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
 import com.ecommerce.UserManagementService.model.Role;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.when;
 
 @SpringBootTest
 @ExtendWith(MockitoExtension.class)
-public class UserTests {
+public class UserTestsSuccess {
     private static final ModelMapper modelMapper = new ModelMapper();
     @Mock
     private UserRepository repository;
@@ -64,17 +65,7 @@ public class UserTests {
         Assertions.assertEquals(ans.getId(),((UserDTO) response.getData()).getId());
     }
 
-    @Test
-    public void testAddUserWhichExists() throws UserAlreadyExistsException {
-        UserRegistrationDTO regDTO = new UserRegistrationDTO("Sujyot","Kothale","sujyot@gmail.com",9988776655L,"123456");
-        Users user = modelMapper.map(regDTO,Users.class);
-        Users ans = modelMapper.map(regDTO,Users.class);
-        ans.setId(UUID.randomUUID());
-        when(repository.findByEmail(user.getEmail())).thenReturn(ans);
-        when(repository.findByPhone(user.getPhone())).thenReturn(ans);
 
-        Assertions.assertThrows(UserAlreadyExistsException.class,()->service.registerUser(regDTO));
-    }
 
     @Test
     public void testGetUserInfo() throws UserNotFoundException {
@@ -89,5 +80,82 @@ public class UserTests {
         ResponseDTO responseDTO = service.getUserInfo(email);
         Assertions.assertEquals(email,((UserDTO) responseDTO.getData()).getEmail());
     }
+
+    @Test
+    public void testUpdateFirstName() throws UserNotFoundException {
+        String email = "sujyot@gmail.com";
+        String fName = "Sujyot";
+        String newFName = "Siddharth";
+
+        Users user = new Users();
+        user.setRole(Role.USER);
+        user.setEmail(email);
+        user.setFirstName(newFName);
+
+
+        when(mapper.map(user,UserDTO.class)).thenReturn(modelMapper.map(user,UserDTO.class));
+        when(repository.updateFirstName(email,newFName)).thenReturn(1);
+        when(repository.findByEmail(email)).thenReturn(user);
+
+        ResponseDTO responseDTO = service.updateFirstName(email,newFName);
+        Assertions.assertEquals(newFName,((UserDTO) responseDTO.getData()).getFirstName());
+    }
+
+    @Test
+    public void testUpdateLastName() throws UserNotFoundException {
+        String email = "sujyot@gmail.com";
+        String lName = "Kothale";
+        String newLName = "Shukla";
+
+        Users user = new Users();
+        user.setRole(Role.USER);
+        user.setEmail(email);
+        user.setLastName(newLName);
+
+
+        when(mapper.map(user,UserDTO.class)).thenReturn(modelMapper.map(user,UserDTO.class));
+        when(repository.updateLastName(email,newLName)).thenReturn(1);
+        when(repository.findByEmail(email)).thenReturn(user);
+
+        ResponseDTO responseDTO = service.updateLastName(email,newLName);
+        Assertions.assertEquals(newLName,((UserDTO) responseDTO.getData()).getLastName());
+    }
+
+    @Test
+    public void testUpdatePhone() throws UserNotFoundException {
+        String email = "sujyot@gmail.com";
+        Long newPhone = 9988776655L;;
+
+        Users user = new Users();
+        user.setRole(Role.USER);
+        user.setEmail(email);
+        user.setPhone(newPhone);
+
+        when(mapper.map(user,UserDTO.class)).thenReturn(modelMapper.map(user,UserDTO.class));
+        when(repository.updatePhone(email,newPhone)).thenReturn(1);
+        when(repository.findByEmail(email)).thenReturn(user);
+
+        ResponseDTO responseDTO = service.updatePhoneNumber(email,newPhone);
+        Assertions.assertEquals(newPhone,((UserDTO) responseDTO.getData()).getPhone());
+    }
+
+    @Test
+    public void verifyCorrectUser() throws UserNotFoundException {
+        String email = "sujyot@gmail.com";
+        String role = "USER";
+
+        Users user = new Users();
+        user.setRole(Role.USER);
+        user.setEmail(email);
+
+        when(repository.getRoleFromEmail(email)).thenReturn(Role.USER);
+        when(repository.findByEmail(email)).thenReturn(user);
+
+        ResponseDTO responseDTO = service.verifyUser(email,role);
+        Assertions.assertEquals(Role.USER.toString(),((VerificationDTO) responseDTO.getData()).getRole());
+        Assertions.assertEquals(HttpStatus.OK,((VerificationDTO) responseDTO.getData()).getStatus());
+    }
+
+
 
 }

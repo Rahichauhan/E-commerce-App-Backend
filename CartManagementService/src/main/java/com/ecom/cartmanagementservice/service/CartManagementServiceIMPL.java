@@ -42,7 +42,7 @@ public class CartManagementServiceIMPL implements CartManagementService{
             cart.setOrderItemList(new ArrayList<>());
             cartRepository.save(cart);
             responseDTO.setMessage("Cart created successfully");
-            responseDTO.setData(cart);
+            responseDTO.setData(mapper.map(cart,CartDTO.class));
             responseDTO.setStatus(HttpStatus.OK);
             responseDTO.setTimestamp(LocalDateTime.now());
             return responseDTO;
@@ -77,7 +77,7 @@ public class CartManagementServiceIMPL implements CartManagementService{
             throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
         }else{
             OrderItem orderItem = mapper.map(itemDTO,OrderItem.class);
-            List<OrderItem> list = cart.getOrderItemList();
+            List<OrderItem> list = new ArrayList<>(cart.getOrderItemList());
             list.add(orderItem);
             cart.setOrderItemList(list);
             cart = cartRepository.save(cart);
@@ -103,7 +103,7 @@ public class CartManagementServiceIMPL implements CartManagementService{
             throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
         }else{
             OrderItem orderItem = orderItemRepository.findById(OrderItemId).orElseThrow(()->new OrderItemNotFoundException("Unable to find order item",HttpStatus.BAD_REQUEST));
-            List<OrderItem> list = cart.getOrderItemList();
+            List<OrderItem> list = new ArrayList<>(cart.getOrderItemList());
             list.remove(orderItem);
             cart.setOrderItemList(list);
             Cart cart1 = cartRepository.save(cart);
@@ -112,7 +112,6 @@ public class CartManagementServiceIMPL implements CartManagementService{
             List<OrderItemDTO> oidl = cart1.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
             CartDTO cartDTO = mapper.map(cart1,CartDTO.class);
             cartDTO.setOrderItemList(oidl);
-
 
             orderItemRepository.delete(orderItem);
             responseDTO.setMessage("Updated cart successfully");
@@ -136,7 +135,7 @@ public class CartManagementServiceIMPL implements CartManagementService{
             throw  new OrderItemNotFoundException("Unable to find order item: Item does not belong to the user",HttpStatus.BAD_REQUEST);
         }
         if(count <= 0){
-            throw new Exception("Item Count cannt be less than or equal to 0");
+            throw new Exception("Item Count can't be less than or equal to 0");
         }
         else{
             orderItemRepository.updateOrderItemQuantity(count,item.getId());
