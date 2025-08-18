@@ -99,6 +99,8 @@ public class OrderServiceImpl implements OrderService {
         Order savedOrder = orderRepository.save(order);
         OrderResponseDTO response = dtoMapper.convertToDto(savedOrder, OrderResponseDTO.class);
 
+        cartService.emptyCart(order.getCustomerId());
+
         return buildResponse("Order placed successfully", response, HttpStatus.CREATED);
     }
 
