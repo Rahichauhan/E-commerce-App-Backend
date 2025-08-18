@@ -48,7 +48,7 @@ public class CartController {
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
-    @GetMapping("/empty-cart/{uid}")
+    @PutMapping("/empty-cart/{uid}")
     @PreAuthorize("hasAuthority('USER')")
     public ResponseEntity<ResponseDTO> emptyCart(@PathVariable UUID uid) throws CartNotFoundException {
         ResponseDTO responseDTO = service.emptyCart(uid);
