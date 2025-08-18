@@ -77,9 +77,7 @@ public class CartManagementServiceIMPL implements CartManagementService{
             throw new CartNotFoundException("Unable to find cart", HttpStatus.BAD_REQUEST);
         }else{
             List<OrderItem> list = new ArrayList<>(cart.getOrderItemList());
-
             list.stream().forEach(item->orderItemRepository.delete(item));
-
             Cart cart1 = cartRepository.findByUserId(customerId);
             List<OrderItemDTO> oidl = cart.getOrderItemList().stream().map(item->mapper.map(item,OrderItemDTO.class)).toList();
             CartDTO cartDTO = mapper.map(cart,CartDTO.class);
