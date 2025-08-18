@@ -181,6 +181,8 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void setOrderStatus(UUID orderId, OrderStatus status) {
+
+        System.out.println("Status Updated = "+status);
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("Order", "id", orderId));
 

@@ -86,6 +86,7 @@ public class ShipmentManagementServiceImpl implements ShipmentManagementService 
             try {
                 statusEnum = ShipmentStatus.valueOf(shipmentStatus.toUpperCase());
             } catch (IllegalArgumentException ex) {
+                System.out.println("-------------------- Invalid Status found ---------------------");
                 return buildResponse("Invalid shipment status: " + shipmentStatus, null, HttpStatus.BAD_REQUEST);
             }
 
