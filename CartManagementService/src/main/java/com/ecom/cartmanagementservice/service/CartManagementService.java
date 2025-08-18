@@ -13,6 +13,7 @@ import java.util.UUID;
 public interface CartManagementService {
     public ResponseDTO createCart(UUID customerId) throws CartAlreadyExistsException;
     public ResponseDTO getCart(UUID customerId) throws CartNotFoundException;
+    public ResponseDTO emptyCart(UUID customerId) throws CartNotFoundException;
     public ResponseDTO addItemToCart(UUID customerId, OrderItemDTO itemDTO) throws CartNotFoundException;
     public ResponseDTO removeItemFromCart(UUID customerId, UUID OrderItemId) throws CartNotFoundException, OrderItemNotFoundException;
     public ResponseDTO updateItemCount(UUID customerId, UUID OrderItemId, int count) throws Exception;
