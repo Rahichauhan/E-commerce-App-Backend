@@ -1,6 +1,7 @@
 package com.gl.orderservice.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.gl.orderservice.client.CartClient;
 import com.gl.orderservice.client.InventoryClient;
 import com.gl.orderservice.client.ShipmentClient;
 import com.gl.orderservice.dto.*;
@@ -34,6 +35,7 @@ public class OrderServiceImpl implements OrderService {
     private final DTOMapper dtoMapper;
     private final InventoryClient inventoryService;
     private final ShipmentClient shipmentService;
+    private final CartClient cartService;
     private final ObjectMapper objectMapper;  // Inject ObjectMapper here
 
     @Override
@@ -96,6 +98,8 @@ public class OrderServiceImpl implements OrderService {
 
         Order savedOrder = orderRepository.save(order);
         OrderResponseDTO response = dtoMapper.convertToDto(savedOrder, OrderResponseDTO.class);
+
+        cartService.emptyCart(order.getCustomerId());
 
         return buildResponse("Order placed successfully", response, HttpStatus.CREATED);
     }
