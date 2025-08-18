@@ -1,5 +1,6 @@
 package com.gl.orderservice.client;
 
+import com.gl.orderservice.config.FeignClientConfig;
 import com.gl.orderservice.dto.ResponseDTO;
 import com.gl.orderservice.dto.ShipmentDTO;
 import jakarta.validation.constraints.NotNull;
