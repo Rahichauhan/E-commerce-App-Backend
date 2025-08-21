@@ -59,7 +59,7 @@ public class CartTestsSuccess {
 
         CartDTO cartDTO = modelMapper.map(cart,CartDTO.class);
 
-        when(mapper.map(any(Cart.class),eq(CartDTO.class))).thenReturn(cartDTO);
+        when(mapper.map(any(),any())).thenReturn(cartDTO);
         when(cartRepository.save(any())).thenReturn(cart);
         when(cartRepository.findByUserId(customerID)).thenReturn(null);
 

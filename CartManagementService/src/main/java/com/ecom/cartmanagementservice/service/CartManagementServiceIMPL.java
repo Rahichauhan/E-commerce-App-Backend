@@ -78,7 +78,6 @@ public class CartManagementServiceIMPL implements CartManagementService{
         }else{
             List<OrderItem> list = new ArrayList<>(cart.getOrderItemList());
             cart.setOrderItemList(new ArrayList<>());
-
             Cart cart1 = cartRepository.save(cart);
             list.stream().forEach(item->orderItemRepository.deleteById(item.getId()));
             System.out.println(cart1.getOrderItemList().size() +" This is no of items in cart");

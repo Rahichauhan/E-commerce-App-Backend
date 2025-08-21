@@ -104,7 +104,6 @@ public class UserServiceIMPL implements UserService {
         ResponseDTO response = new ResponseDTO();
         Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
         Role r = repo.getRoleFromEmail(user.getEmail());
-        System.out.println(r);
         if (authentication.isAuthenticated() && r.equals(Role.USER)) {
             response.setMessage("Login successful");
             response.setData(jwtService.generateToken(user.getEmail(),Role.USER.toString()));
@@ -199,7 +198,7 @@ public class UserServiceIMPL implements UserService {
         else{
             if(!encoder.matches(oldPassword, user.getPassword())){
                 response.setMessage("Old Password incorrect");
-                response.setData(repo.findByEmail(email));
+                response.setData(mapper.map(repo.findByEmail(email),UserDTO.class));
                 response.setStatus(HttpStatus.NOT_ACCEPTABLE);
                 response.setTimestamp(LocalDateTime.now());
                 return response;

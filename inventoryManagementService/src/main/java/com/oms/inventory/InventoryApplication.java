@@ -8,6 +8,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @EnableFeignClients
 public class InventoryApplication {
 
+
 	public static void main(String[] args) {
 		SpringApplication.run(InventoryApplication.class, args);
 	}
