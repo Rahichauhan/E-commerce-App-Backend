@@ -18,6 +18,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
+//creates a bean of StudentServiceImpl
 public class ShipmentManagementServiceImpl implements ShipmentManagementService {
 
     @Autowired
@@ -86,6 +87,7 @@ public class ShipmentManagementServiceImpl implements ShipmentManagementService 
             try {
                 statusEnum = ShipmentStatus.valueOf(shipmentStatus.toUpperCase());
             } catch (IllegalArgumentException ex) {
+
                 System.out.println("-------------------- Invalid Status found ---------------------");
                 return buildResponse("Invalid shipment status: " + shipmentStatus, null, HttpStatus.BAD_REQUEST);
             }
@@ -104,7 +106,7 @@ public class ShipmentManagementServiceImpl implements ShipmentManagementService 
         } catch (ShipmentManagementServiceException e) {
             return buildResponse(e.getMessage(), null, HttpStatus.NOT_FOUND);
         } catch (Exception e) {
-            return buildResponse("An error occurred while updating shipment status", null, HttpStatus.INTERNAL_SERVER_ERROR);
+            return buildResponse("An error occurred while updating shipment status"+e.getMessage(), null, HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
