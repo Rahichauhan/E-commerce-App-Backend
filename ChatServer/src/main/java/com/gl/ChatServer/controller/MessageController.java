@@ -11,13 +11,13 @@ import org.springframework.web.util.HtmlUtils;
 @Controller
 public class MessageController {
 
-    @MessageMapping("/messages")
-    @SendTo("/topic/messages")
-    public Message notifyAll(Message message) throws InterruptedException {
-        Thread.sleep(500);
-        System.out.println("Message controller called");
-        return new Message(HtmlUtils.htmlEscape(message.getContext()));
-    }
+//    @MessageMapping("/messages")
+//    @SendTo("/topic/messages")
+//    public Message notifyAll(Message message) throws InterruptedException {
+//        Thread.sleep(500);
+//        System.out.println("Message controller called");
+//        return new Message(HtmlUtils.htmlEscape(message.getContext()));
+//    }
 
     @MessageExceptionHandler
     @SendTo("/topic/errors")
