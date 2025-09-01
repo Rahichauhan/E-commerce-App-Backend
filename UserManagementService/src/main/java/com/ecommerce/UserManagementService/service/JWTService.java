@@ -1,6 +1,10 @@
 package com.ecommerce.UserManagementService.service;
 
+import com.ecommerce.UserManagementService.exception.JWTException;
+import io.jsonwebtoken.ExpiredJwtException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.stereotype.Service;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -59,24 +63,31 @@ public class JWTService {
     }
 
     private Claims extractAllClaims(String token) {
-        return Jwts.parser()
-                .verifyWith(getKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
+        try {
+            return Jwts.parser()
+                    .verifyWith(getKey())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+        }catch (ExpiredJwtException e) {
+            throw new JWTException("Token verification failed - Token Expired", HttpStatus.REQUEST_TIMEOUT);
+        }
+        catch (Exception e) {
+            throw new JWTException("Token verification failed - Invalid Token",HttpStatus.NOT_ACCEPTABLE);
+        }
     }
 
-    public boolean validateToken(String token, UserDetails userDetails) {
+    public void validateToken(String token, UserDetails userDetails) {
         final String userName = extractUserName(token);
         try {
             Jwts.parser()
                     .setSigningKey(getKey())
                     .build()
                     .parseClaimsJws(token);
-            return (userName.equals(userDetails.getUsername()) && !isTokenExpired(token)); // Signature is valid
+            if(!userName.equals(userDetails.getUsername())) throw new JWTException("Token verification failed - User credentials don't match",HttpStatus.CONFLICT);
+            if(isTokenExpired(token)) throw new JWTException("Token verification failed - Token Expired", HttpStatus.REQUEST_TIMEOUT);
         } catch (Exception e) {
-            // Log the exception for debugging (e.g., SignatureException, ExpiredJwtException)
-            return false; // Signature is invalid or token is expired/malformed
+            throw new JWTException("Token verification failed - Invalid Token",HttpStatus.NOT_ACCEPTABLE);
         }
     }
 

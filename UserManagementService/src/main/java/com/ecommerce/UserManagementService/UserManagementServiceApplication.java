@@ -1,5 +1,6 @@
 package com.ecommerce.UserManagementService;
 
+import com.ecommerce.UserManagementService.util.AuthenticationExceptionHandler;
 import org.modelmapper.ModelMapper;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -10,6 +11,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 @SpringBootApplication
 @EnableFeignClients
 public class UserManagementServiceApplication {
+
+	@Bean
+	public AuthenticationExceptionHandler getauthenticationExceptionHandler(){
+		return new AuthenticationExceptionHandler();
+	}
 
 	@Bean
 	public ModelMapper getmodelMapper(){

@@ -11,6 +11,7 @@
         <option value="$PROJECT_DIR$/inventoryManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/Shipment-Management-Service/pom.xml" />
         <option value="$PROJECT_DIR$/OrderServiceManagement/pom.xml" />
+        <option value="$PROJECT_DIR$/ChatServer/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

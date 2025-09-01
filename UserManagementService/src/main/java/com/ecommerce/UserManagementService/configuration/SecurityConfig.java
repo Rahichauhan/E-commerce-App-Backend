@@ -1,5 +1,6 @@
 package com.ecommerce.UserManagementService.configuration;
 
+import com.ecommerce.UserManagementService.util.AuthenticationExceptionHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -33,6 +34,9 @@ public class SecurityConfig {
     @Autowired
     private JwtFilter jwtFilter;
 
+    @Autowired
+    private AuthenticationExceptionHandler authenticationExceptionHandler;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
@@ -42,6 +46,7 @@ public class SecurityConfig {
                         .requestMatchers("/register-user", "/register-admin", "/login-user", "/login-admin","/verify/*/*").permitAll()
                         .anyRequest().authenticated()
                 )
+                .exceptionHandling(exception->exception.authenticationEntryPoint(authenticationExceptionHandler))
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(Customizer.withDefaults())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
