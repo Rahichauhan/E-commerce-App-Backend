@@ -2,8 +2,10 @@ package com.ecommerce.UserManagementService.service;
 
 import com.ecommerce.UserManagementService.clients.CartClient;
 import com.ecommerce.UserManagementService.dto.*;
+import com.ecommerce.UserManagementService.exception.TokenException;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
+import com.ecommerce.UserManagementService.model.RefreshToken;
 import com.ecommerce.UserManagementService.model.Role;
 import com.ecommerce.UserManagementService.model.Users;
 import com.ecommerce.UserManagementService.repository.UserRepository;
@@ -39,6 +41,9 @@ public class UserServiceIMPL implements UserService {
 
     @Autowired
     private CartClient cartClient;
+
+    @Autowired
+    private RefreshTokenService refreshTokenService;
 
     @Override
     public ResponseDTO registerUser(UserRegistrationDTO user) throws UserAlreadyExistsException {
@@ -100,13 +105,24 @@ public class UserServiceIMPL implements UserService {
     }
 
     @Override
-    public ResponseDTO loginUser(UserLoginDTO user) throws UserNotFoundException {
+    public ResponseDTO loginUser(UserLoginDTO user) throws UserNotFoundException, TokenException {
         ResponseDTO response = new ResponseDTO();
         Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
         Role r = repo.getRoleFromEmail(user.getEmail());
         if (authentication.isAuthenticated() && r.equals(Role.USER)) {
             response.setMessage("Login successful");
-            response.setData(jwtService.generateToken(user.getEmail(),Role.USER.toString()));
+            RefreshToken token = refreshTokenService.getToken(user.getEmail());
+            if(token == null) token = refreshTokenService.createRefreshToken(user.getEmail());
+            else{
+                if(refreshTokenService.isExpired(token.getToken())){
+                    token = refreshTokenService.extendExpiry(token.getToken());
+                }
+            }
+            UserLoginResponseDTO dto = new UserLoginResponseDTO();
+            dto.setJwtToken(jwtService.generateToken(user.getEmail(),Role.USER.toString()));
+            dto.setRefreshToken(token.getToken());
+
+            response.setData(dto);
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;
@@ -119,13 +135,23 @@ public class UserServiceIMPL implements UserService {
     }
 
     @Override
-    public ResponseDTO loginAdmin(UserLoginDTO user) throws UserNotFoundException {
+    public ResponseDTO loginAdmin(UserLoginDTO user) throws UserNotFoundException, TokenException {
         ResponseDTO response = new ResponseDTO();
         Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
         Role r = repo.getRoleFromEmail(user.getEmail());
         if (authentication.isAuthenticated() && r.equals(Role.ADMIN)) {
             response.setMessage("Login successful");
-            response.setData(jwtService.generateToken(user.getEmail(),Role.ADMIN.toString()));
+            RefreshToken token = refreshTokenService.getToken(user.getEmail());
+            if(token == null) token = refreshTokenService.createRefreshToken(user.getEmail());
+            else{
+                if(refreshTokenService.isExpired(token.getToken())){
+                    token = refreshTokenService.extendExpiry(token.getToken());
+                }
+            }
+            UserLoginResponseDTO dto = new UserLoginResponseDTO();
+            dto.setJwtToken(jwtService.generateToken(user.getEmail(),Role.USER.toString()));
+            dto.setRefreshToken(token.getToken());
+            response.setData(dto);
             response.setStatus(HttpStatus.OK);
             response.setTimestamp(LocalDateTime.now());
             return response;

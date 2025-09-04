@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults()) // ✅ Enable CORS
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/register-user", "/register-admin", "/login-user", "/login-admin","/verify/*/*").permitAll()
+                        .requestMatchers("/register-user", "/register-admin", "/login-user", "/login-admin","/verify/*/*","/access/verify-token").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(exception->exception.authenticationEntryPoint(authenticationExceptionHandler))

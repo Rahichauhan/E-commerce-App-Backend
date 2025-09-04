@@ -39,7 +39,7 @@ public class JwtFilter extends OncePerRequestFilter {
             String token = null;
             String username = null;
             String url = request.getRequestURL().toString().split("/")[3];
-            boolean required = url.equals("register-user") || url.equals("register-admin") || url.equals("login-admin") || url.equals("login-user") || url.equals("verify");
+            boolean required = url.equals("register-user") || url.equals("register-admin") || url.equals("login-admin") || url.equals("login-user") || url.equals("verify") || url.equals("access");
             if (authHeader != null && authHeader.startsWith("Bearer ") ) {
                 token = authHeader.substring(7);
                 if(token.isEmpty()) throw new JWTException("Token verification failed - Token Not found", HttpStatus.NOT_FOUND);

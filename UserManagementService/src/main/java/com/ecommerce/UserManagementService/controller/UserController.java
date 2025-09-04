@@ -4,6 +4,7 @@ import com.ecommerce.UserManagementService.dto.ResponseDTO;
 import com.ecommerce.UserManagementService.dto.UserLoginDTO;
 import com.ecommerce.UserManagementService.dto.UserPasswordUpdateDTO;
 import com.ecommerce.UserManagementService.dto.UserRegistrationDTO;
+import com.ecommerce.UserManagementService.exception.TokenException;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
 import com.ecommerce.UserManagementService.service.UserService;
@@ -39,13 +40,13 @@ public class UserController {
     }
 
     @PostMapping("/login-user")
-    public ResponseEntity<ResponseDTO> LoginUser(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException {
+    public ResponseEntity<ResponseDTO> LoginUser(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException, TokenException {
         ResponseDTO responseDTO = userService.loginUser(user);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }
 
     @PostMapping("/login-admin")
-    public ResponseEntity<ResponseDTO> LoginAdmin(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException {
+    public ResponseEntity<ResponseDTO> LoginAdmin(@RequestBody @Valid UserLoginDTO user) throws UserNotFoundException, TokenException {
         ResponseDTO responseDTO = userService.loginAdmin(user);
         return new ResponseEntity<>(responseDTO,responseDTO.getStatus());
     }

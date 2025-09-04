@@ -1,5 +1,6 @@
 package com.ecommerce.UserManagementService.util;
 
+import com.ecommerce.UserManagementService.exception.TokenException;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
 import jakarta.validation.ConstraintViolationException;
@@ -29,6 +30,16 @@ public class ControllerException {
         error.setTimeStamp(LocalDateTime.now());
         error.setStatusCode(String.valueOf(HttpStatus.INTERNAL_SERVER_ERROR.value()));
         return new ResponseEntity<>(error,HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+    @ExceptionHandler(TokenException.class)
+    public ResponseEntity<Error> customException(TokenException e){
+        Error error = new Error();
+        List<String> messages = new ArrayList<>();
+        messages.add(e.getMessage());
+        error.setMessage(messages);
+        error.setTimeStamp(LocalDateTime.now());
+        error.setStatusCode(String.valueOf(HttpStatus.BAD_REQUEST.value()));
+        return new ResponseEntity<>(error,HttpStatus.BAD_REQUEST);
     }
     @ExceptionHandler(UserAlreadyExistsException.class)
     public ResponseEntity<Error> customException(UserAlreadyExistsException e){
