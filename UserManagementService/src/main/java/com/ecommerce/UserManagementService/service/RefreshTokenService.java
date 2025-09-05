@@ -29,6 +29,7 @@ public class RefreshTokenService {
         Users user = userRepository.findByEmail(userEmail);
         if(user == null) throw new UserNotFoundException("Unable to find user", HttpStatus.NOT_FOUND);
         RefreshToken refreshToken = RefreshToken.builder().user(user).token(UUID.randomUUID()).expiry(LocalDateTime.now().plusDays(1)).build();
+        /* For Testing */ // RefreshToken refreshToken = RefreshToken.builder().user(user).token(UUID.randomUUID()).expiry(LocalDateTime.now().plusMinutes(2)).build();
         return refreshTokenRepository.save(refreshToken);
     }
 
@@ -51,6 +52,7 @@ public class RefreshTokenService {
         RefreshToken refreshToken = refreshTokenRepository.findByToken(token);
         if(refreshToken == null) throw new TokenException("Token Not Found",HttpStatus.NOT_FOUND);
         refreshToken.setExpiry(LocalDateTime.now().plusDays(1));
+        /* For Testing */ // refreshToken.setExpiry(LocalDateTime.now().plusMinutes(2));
         refreshToken.setToken(UUID.randomUUID());
         refreshTokenRepository.save(refreshToken);
         return refreshToken;

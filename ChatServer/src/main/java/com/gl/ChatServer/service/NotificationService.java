@@ -21,6 +21,7 @@ public class NotificationService {
         responseDTO.setMessage("Notification Sent Successfully");
         responseDTO.setStatus(HttpStatus.OK);
         responseDTO.setTimestamp(LocalDateTime.now());
+        System.out.println("NOtification sent to all");
         return responseDTO;
     }
 }

@@ -149,7 +149,7 @@ public class UserServiceIMPL implements UserService {
                 }
             }
             UserLoginResponseDTO dto = new UserLoginResponseDTO();
-            dto.setJwtToken(jwtService.generateToken(user.getEmail(),Role.USER.toString()));
+            dto.setJwtToken(jwtService.generateToken(user.getEmail(),Role.ADMIN.toString()));
             dto.setRefreshToken(token.getToken());
             response.setData(dto);
             response.setStatus(HttpStatus.OK);
