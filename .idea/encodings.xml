@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/CartManagementService/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/OrderServiceManagement/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shipment-Management-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/UserManagementService/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/inventoryManagementService/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/oms/CartManagementService/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/oms/OrderServiceManagement/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/oms/Shipment-Management-Service/src/main/java" charset="UTF-8" />

@@ -9,6 +9,11 @@
         <option value="$PROJECT_DIR$/oms/OrderServiceManagement/pom.xml" />
         <option value="$PROJECT_DIR$/oms/Shipment-Management-Service/pom.xml" />
         <option value="$PROJECT_DIR$/oms/UserManagementService/pom.xml" />
+        <option value="$PROJECT_DIR$/UserManagementService/pom.xml" />
+        <option value="$PROJECT_DIR$/CartManagementService/pom.xml" />
+        <option value="$PROJECT_DIR$/inventoryManagementService/pom.xml" />
+        <option value="$PROJECT_DIR$/OrderServiceManagement/pom.xml" />
+        <option value="$PROJECT_DIR$/Shipment-Management-Service/pom.xml" />
       </list>
     </option>
   </component>
