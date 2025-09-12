@@ -7,6 +7,7 @@ import com.ecommerce.UserManagementService.model.RefreshToken;
 import com.ecommerce.UserManagementService.model.Users;
 import com.ecommerce.UserManagementService.repository.RefreshTokenRepository;
 import com.ecommerce.UserManagementService.repository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
+@Slf4j
 public class RefreshTokenService {
     @Autowired
     private RefreshTokenRepository refreshTokenRepository;
@@ -52,7 +54,7 @@ public class RefreshTokenService {
         RefreshToken refreshToken = refreshTokenRepository.findByToken(token);
         if(refreshToken == null) throw new TokenException("Token Not Found",HttpStatus.NOT_FOUND);
         refreshToken.setExpiry(LocalDateTime.now().plusDays(1));
-        /* For Testing */ // refreshToken.setExpiry(LocalDateTime.now().plusMinutes(2));
+        /* For Testing */  //refreshToken.setExpiry(LocalDateTime.now().plusMinutes(2));
         refreshToken.setToken(UUID.randomUUID());
         refreshTokenRepository.save(refreshToken);
         return refreshToken;
