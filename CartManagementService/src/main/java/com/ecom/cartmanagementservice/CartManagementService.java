@@ -1,5 +1,6 @@
 package com.ecom.cartmanagementservice;
 
+import com.ecom.cartmanagementservice.util.AuthenticationExceptionHandler;
 import org.modelmapper.ModelMapper;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,6 +15,11 @@ public class CartManagementService {
 	@Bean
 	public ModelMapper getMapper(){
 		return new ModelMapper();
+	}
+
+	@Bean
+	public AuthenticationExceptionHandler getauthenticationExceptionHandler(){
+		return new AuthenticationExceptionHandler();
 	}
 
 	public static void main(String[] args) {
