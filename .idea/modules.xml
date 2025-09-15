@@ -2,6 +2,12 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/CartManagementService/CartManagementService.iml" filepath="$PROJECT_DIR$/CartManagementService/CartManagementService.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ChatServer/ChatServer.iml" filepath="$PROJECT_DIR$/ChatServer/ChatServer.iml" />
+      <module fileurl="file://$PROJECT_DIR$/inventoryManagementService/InventorymanagementService.iml" filepath="$PROJECT_DIR$/inventoryManagementService/InventorymanagementService.iml" />
+      <module fileurl="file://$PROJECT_DIR$/OrderServiceManagement/OrderService.iml" filepath="$PROJECT_DIR$/OrderServiceManagement/OrderService.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Shipment-Management-Service/Shipment-Management-Service.iml" filepath="$PROJECT_DIR$/Shipment-Management-Service/Shipment-Management-Service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/UserManagementService/UserManagementService.iml" filepath="$PROJECT_DIR$/UserManagementService/UserManagementService.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/oms-backend-new1.iml" filepath="$PROJECT_DIR$/.idea/oms-backend-new1.iml" />
     </modules>
   </component>

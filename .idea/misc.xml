@@ -13,11 +13,10 @@
         <option value="$PROJECT_DIR$/CartManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/inventoryManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/OrderServiceManagement/pom.xml" />
-<<<<<<< HEAD
         <option value="$PROJECT_DIR$/Shipment-Management-Service/pom.xml" />
-=======
+
         <option value="$PROJECT_DIR$/ChatServer/pom.xml" />
->>>>>>> 486e346494591f687b8622233ab5211817ec49ca
+
       </list>
     </option>
   </component>

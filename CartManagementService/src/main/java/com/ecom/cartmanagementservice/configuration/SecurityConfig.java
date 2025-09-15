@@ -1,5 +1,6 @@
 package com.ecom.cartmanagementservice.configuration;
 
+import com.ecom.cartmanagementservice.util.AuthenticationExceptionHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,12 +33,17 @@ public class SecurityConfig {
     @Autowired
     private JwtFilter jwtFilter;
 
+
+    @Autowired
+    private AuthenticationExceptionHandler authenticationExceptionHandler;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth->auth.requestMatchers("/cart/create-cart/*").permitAll().anyRequest().authenticated())
+                .exceptionHandling(exception->exception.authenticationEntryPoint(authenticationExceptionHandler))
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(Customizer.withDefaults())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
