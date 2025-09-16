@@ -8,18 +8,8 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="CartManagementService" />
-        <module name="ChatServer" />
-      </profile>
-      <profile name="Annotation profile for Shipment-Management-Service" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-        </processorPath>
-        <module name="OrderService" />
-        <module name="Shipment-Management-Service" />
+        <module name="EurekaServer" />
+        <module name="NotificationService" />
       </profile>
       <profile name="Annotation profile for UserManagementService" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -27,8 +17,19 @@
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
         </processorPath>
         <module name="UserManagementService" />
+      </profile>
+      <profile name="Annotation profile for inventory" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="OrderService" />
+        <module name="Shipment-Management-Service" />
         <module name="InventorymanagementService" />
       </profile>
     </annotationProcessing>
@@ -36,8 +37,9 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="CartManagementService" options="-parameters" />
-      <module name="ChatServer" options="-parameters" />
+      <module name="EurekaServer" options="-parameters" />
       <module name="InventorymanagementService" options="-parameters" />
+      <module name="NotificationService" options="-parameters" />
       <module name="OrderService" options="-parameters" />
       <module name="Shipment-Management-Service" options="-parameters" />
       <module name="UserManagementService" options="-parameters" />

@@ -6,12 +6,14 @@
       <list>
         <option value="$PROJECT_DIR$/MyStub1/pom.xml" />
         <option value="$PROJECT_DIR$/MyStub2/pom.xml" />
-        <option value="$PROJECT_DIR$/UserManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/CartManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/inventoryManagementService/pom.xml" />
         <option value="$PROJECT_DIR$/Shipment-Management-Service/pom.xml" />
         <option value="$PROJECT_DIR$/OrderServiceManagement/pom.xml" />
         <option value="$PROJECT_DIR$/ChatServer/pom.xml" />
+        <option value="$PROJECT_DIR$/EurekaServer/pom.xml" />
+        <option value="$PROJECT_DIR$/UserManagementService/pom.xml" />
+        <option value="$PROJECT_DIR$/NotificationService/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">
