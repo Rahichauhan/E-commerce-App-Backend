@@ -8,10 +8,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="CartManagementService" />
-<<<<<<< HEAD
-=======
         <module name="ChatServer" />
->>>>>>> 486e346494591f687b8622233ab5211817ec49ca
       </profile>
       <profile name="Annotation profile for Shipment-Management-Service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -19,27 +16,11 @@
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-<<<<<<< HEAD
         </processorPath>
         <module name="Shipment-Management-Service" />
         <module name="UserManagementService" />
         <module name="InventorymanagementService" />
-=======
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-        </processorPath>
->>>>>>> 486e346494591f687b8622233ab5211817ec49ca
         <module name="OrderService" />
-        <module name="Shipment-Management-Service" />
-      </profile>
-      <profile name="Annotation profile for UserManagementService" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-        </processorPath>
-        <module name="UserManagementService" />
-        <module name="InventorymanagementService" />
       </profile>
     </annotationProcessing>
   </component>
