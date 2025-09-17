@@ -245,12 +245,13 @@ public class UserServiceIMPL implements UserService {
         if(user == null){
             throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
         }else{
-                String message = "User profile for "+user.getEmail()+ " is deleted";
-                repo.delete(user);
-                response.setMessage(message);
-                response.setStatus(HttpStatus.OK);
-                response.setTimestamp(LocalDateTime.now());
-                return response;
+            refreshTokenService.deleteRefreshToken(email);
+            String message = "User profile for "+user.getEmail()+ " is deleted";
+            repo.delete(user);
+            response.setMessage(message);
+            response.setStatus(HttpStatus.OK);
+            response.setTimestamp(LocalDateTime.now());
+            return response;
         }
     }
 

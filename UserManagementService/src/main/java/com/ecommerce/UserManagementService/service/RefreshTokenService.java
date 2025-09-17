@@ -87,4 +87,11 @@ public class RefreshTokenService {
             return responseDTO;
         }
     }
+
+    public void deleteRefreshToken(String userEmail) throws UserNotFoundException {
+        Users user = userRepository.findByEmail(userEmail);
+        if(user == null) throw new UserNotFoundException("Unable to find user",HttpStatus.NOT_FOUND);
+        RefreshToken refreshToken = refreshTokenRepository.findByUser(user);
+        refreshTokenRepository.delete(refreshToken);
+    }
 }
