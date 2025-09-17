@@ -2,6 +2,7 @@ package com.ecommerce.UserManagementService;
 
 import com.ecommerce.UserManagementService.clients.CartClient;
 import com.ecommerce.UserManagementService.dto.*;
+import com.ecommerce.UserManagementService.exception.TokenException;
 import com.ecommerce.UserManagementService.exception.UserAlreadyExistsException;
 import com.ecommerce.UserManagementService.exception.UserNotFoundException;
 import com.ecommerce.UserManagementService.model.Role;
@@ -95,7 +96,7 @@ public class UserTestsSuccess {
     }
 
     @Test
-    public void testLoginUserSuccess() throws UserNotFoundException {
+    public void testLoginUserSuccess() throws UserNotFoundException, TokenException {
         String email = "sujyot@gmail.com";
         String password = "123456";
         UserLoginDTO userLoginDTO = new UserLoginDTO(email,password);
@@ -111,7 +112,7 @@ public class UserTestsSuccess {
     }
 
     @Test
-    public void testLoginAdminSuccess() throws UserNotFoundException {
+    public void testLoginAdminSuccess() throws UserNotFoundException, TokenException {
         String email = "sujyot@gmail.com";
         String password = "123456";
         UserLoginDTO userLoginDTO = new UserLoginDTO(email,password);

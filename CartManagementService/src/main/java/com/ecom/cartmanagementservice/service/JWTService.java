@@ -1,18 +1,18 @@
 package com.ecom.cartmanagementservice.service;
 
-import com.ecom.cartmanagementservice.client.UserClient;
 import com.ecom.cartmanagementservice.dto.ResponseDTO;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ClaimsBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.client.ServiceInstance;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
@@ -22,11 +22,14 @@ import java.util.function.Function;
 
 @Service
 public class JWTService {
-    @Value("${secret.key.name}")
-    private String secretkey;
 
     @Autowired
-    private UserClient userClient;
+    private DiscoveryClient discoveryClient;
+
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${secret.key.name}")
+    private String secretkey;
 
     public JWTService() {
         // Used for generating random keys every time the server is rebooted.
@@ -83,8 +86,12 @@ public class JWTService {
 
     public boolean validateToken(String token,String role) {
         final String userName = extractUserName(token);
-        ResponseEntity<ResponseDTO> response = userClient.verifyUser(userName,role);
-        if(response.getBody().getStatus().isSameCodeAs(HttpStatus.UNAUTHORIZED)) return false;
+        // ResponseEntity<ResponseDTO> response = userClient.verifyUser(userName,role);
+        ServiceInstance serviceInstance = discoveryClient.getInstances("usermanagementservice").get(0);
+        String baseUrl = serviceInstance.getUri().toString();
+        String fullUrl = baseUrl + "/verify/"+userName+"/"+role;
+        ResponseDTO response = restTemplate.getForObject(fullUrl, ResponseDTO.class);
+        if(response.getStatus().isSameCodeAs(HttpStatus.UNAUTHORIZED)) return false;
         try {
             Jwts.parser()
                     .setSigningKey(getKey())

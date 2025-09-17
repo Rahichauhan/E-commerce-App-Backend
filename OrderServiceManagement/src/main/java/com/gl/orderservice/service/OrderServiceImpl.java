@@ -16,8 +16,10 @@ import com.gl.orderservice.exception.PaymentFailedException;
 import com.gl.orderservice.exception.ResourceNotFoundException;
 import com.gl.orderservice.repository.OrderRepository;
 import com.gl.orderservice.service.OrderService;
+import com.gl.orderservice.service.kafka.KafkaProducer;
 import com.gl.orderservice.util.DTOMapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -30,7 +32,8 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
-
+@Autowired
+private KafkaProducer kafkaProducer;
     private final OrderRepository orderRepository;
     private final DTOMapper dtoMapper;
     private final InventoryClient inventoryService;
@@ -40,7 +43,6 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public ResponseDTO createOrder(OrderRequestDTO requestDTO) {
-
         List<OrderItemRequestDTO> items = requestDTO.getItems();
 
         // Prepare stock check requests using inventoryId
@@ -49,7 +51,7 @@ public class OrderServiceImpl implements OrderService {
                 .map(item -> new StockCheckDTO(item.getInventoryId(), item.getQuantity(), true))
                 .toList();
 
-        // Check stock availability for each inventory item
+        // Check stock availability
         checkStock(inventoryRequests);
 
         List<UUID> outOfStockInventoryIds = inventoryRequests.stream()
@@ -67,7 +69,7 @@ public class OrderServiceImpl implements OrderService {
             throw new PaymentFailedException("Payment failed. Please try placing order again.");
         }
 
-        // Decrease inventory stock for each item
+        // Decrease inventory stock
         for (StockCheckDTO s : inventoryRequests) {
             inventoryService.decreaseQuantity(s.getInventoryId(), s.getQuantity());
         }
@@ -83,7 +85,7 @@ public class OrderServiceImpl implements OrderService {
                 .address(requestDTO.getAddress())
                 .build();
 
-        // Map order items, assigning inventoryId (not productId)
+        // Map order items
         List<OrderItem> orderItems = requestDTO.getItems().stream()
                 .map(itemDTO -> OrderItem.builder()
                         .order(order)
@@ -96,13 +98,23 @@ public class OrderServiceImpl implements OrderService {
 
         order.setItems(orderItems);
 
+
         Order savedOrder = orderRepository.save(order);
+
+
+        ShipmentDTO shipmentDTO = new ShipmentDTO();
+        shipmentDTO.setOrderId(savedOrder.getId());
+        shipmentDTO.setAddress(savedOrder.getAddress());
+        kafkaProducer.sendDataToTopic(shipmentDTO);
+
         OrderResponseDTO response = dtoMapper.convertToDto(savedOrder, OrderResponseDTO.class);
 
         ResponseEntity<ResponseDTO> responseDTO = cartService.emptyCart(order.getCustomerId());
         System.out.println(responseDTO.getBody().getMessage());
+
         return buildResponse("Order placed successfully", response, HttpStatus.CREATED);
     }
+
 
     public void checkStock(List<StockCheckDTO> inventoryRequests) {
         for (StockCheckDTO s : inventoryRequests) {

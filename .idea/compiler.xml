@@ -7,10 +7,11 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="EurekaServer" />
         <module name="CartManagementService" />
-        <module name="ChatServer" />
+        <module name="NotificationService" />
       </profile>
-      <profile name="Annotation profile for Shipment-Management-Service" enabled="true">
+      <profile name="Annotation profile for OrderService" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -27,8 +28,9 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="CartManagementService" options="-parameters" />
-      <module name="ChatServer" options="-parameters" />
+      <module name="EurekaServer" options="-parameters" />
       <module name="InventorymanagementService" options="-parameters" />
+      <module name="NotificationService" options="-parameters" />
       <module name="OrderService" options="-parameters" />
       <module name="Shipment-Management-Service" options="-parameters" />
       <module name="UserManagementService" options="-parameters" />

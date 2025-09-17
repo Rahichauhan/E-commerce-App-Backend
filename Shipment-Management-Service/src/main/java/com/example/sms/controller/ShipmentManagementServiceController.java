@@ -25,11 +25,11 @@ public class ShipmentManagementServiceController {
     @Autowired
     private ShipmentManagementService shipmentManagementService;
 
-    @PostMapping("/addShipmentDetails")
-    public ResponseEntity<ResponseDTO> addShipmentDetails(@RequestBody @Valid ShipmentRequestDTO shipmentRequestDTO)
-            throws ShipmentManagementServiceException {
-        return ResponseEntity.ok(shipmentManagementService.addShipmentDetails(shipmentRequestDTO));
-    }
+//    @PostMapping("/addShipmentDetails")
+//    public ResponseEntity<ResponseDTO> addShipmentDetails(@RequestBody @Valid ShipmentRequestDTO shipmentRequestDTO)
+//            throws ShipmentManagementServiceException {
+//        return ResponseEntity.ok(shipmentManagementService.addShipmentDetails(shipmentRequestDTO));
+//    }
 
     @GetMapping("/fetchShipmentDetails/{id}")
     public ResponseEntity<ResponseDTO> getShipmentDetails(@PathVariable @NotNull(message = "ID must not be null") UUID id)

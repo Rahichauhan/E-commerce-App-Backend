@@ -37,8 +37,8 @@ public class OrderController {
         OrderResponseDTO responseDTO = (OrderResponseDTO) createdOrder.getData();
 
         // Call shipment service via Feign client
-        ShipmentDTO shipmentDTO = new ShipmentDTO(responseDTO.getId(), responseDTO.getAddress());
-        shipmentClient.startShipment(shipmentDTO);
+//        ShipmentDTO shipmentDTO = new ShipmentDTO(responseDTO.getId(), responseDTO.getAddress());
+//        shipmentClient.startShipment(shipmentDTO);
 
         return ResponseEntity.ok(createdOrder);
     }

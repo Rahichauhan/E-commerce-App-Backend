@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9fb0c3b8-643d-4761-b78e-63c58439b913" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/oms-backend-new12.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/src/main/java/com/ecom/EurekaServer/EurekaServer/EurekaServerApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/EurekaServer/src/test/java/com/ecom/EurekaServer/EurekaServer/EurekaServerApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/NotificationService/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/NotificationService/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/kafka/KafkaProducer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/E-Commerce Project.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/oms-backend-new1.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CartManagementService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/CartManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/CartManagementService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/client/UserClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/service/JWTService.java" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/service/JWTService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/EurekaServer/.gitattributes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/EurekaServer/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/mvnw" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/mvnw" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/mvnw.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/mvnw.cmd" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/ChatServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/ChatServerApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/client/UserClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/configuration/JwtFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/configuration/JwtFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/configuration/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/configuration/WebSocketConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/configuration/WebSocketConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/controller/MessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/controller/MessageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/controller/NotificationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/controller/NotificationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/dto/MessageDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/dto/MessageDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/dto/ResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/dto/ResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/dto/VerificationDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/dto/VerificationDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/exception/JWTException.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/exception/JWTException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/model/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/model/Message.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/JWTService.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/JWTService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/NotificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/NotificationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/kafka/KafkaConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/kafka/KafkaConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/kafka/KafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/kafka/KafkaProducer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/AuthenticationExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/AuthenticationExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/ControllerException.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/ControllerException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/Error.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/Error.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/LoggingAspect.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/LoggingAspect.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/log4j2.properties" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/log4j2.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/static/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/static/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/static/scripts.js" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/static/scripts.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ChatServer/src/test/java/com/gl/ChatServer/ChatServerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/test/java/com/gl/ChatServer/ChatServerApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/controller/OrderController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/controller/OrderController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/OrderServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/OrderServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/controller/ShipmentManagementServiceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/controller/ShipmentManagementServiceController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/kafka/KafkaConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/kafka/KafkaConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagementService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagementService/src/main/java/com/ecommerce/UserManagementService/UserManagementServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/src/main/java/com/ecommerce/UserManagementService/UserManagementServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagementService/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagementService/src/test/java/com/ecommerce/UserManagementService/UserTestsSuccess.java" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/src/test/java/com/ecommerce/UserManagementService/UserTestsSuccess.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/log/ErrorLog.log" beforeDir="false" afterPath="$PROJECT_DIR$/log/ErrorLog.log" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="32m0Ybw7DiBOyf2fInnhgtKo03a" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.CartManagementService.executor": "Run",
+    "Application.CartService.executor": "Run",
+    "Application.ChatServerApplication.executor": "Run",
+    "Application.EurekaServerApplication.executor": "Run",
+    "Application.InventoryApplication.executor": "Run",
+    "Application.OrderServiceApplication.executor": "Run",
+    "Application.ShipmentManagementServiceApplication.executor": "Run",
+    "Application.UserManagementServiceApplication.executor": "Run",
+    "Application.inventoryManagementService.executor": "Run",
+    "JUnit.UserTestsSuccess.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "Merging master",
+    "last_opened_file_path": "C:/Users/rahi.pramodsingh/Downloads/oms-backend-new12"
+  }
+}]]></component>
+  <component name="RunManager" selected="Application.UserManagementServiceApplication">
+    <configuration name="CartService" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="com.ecom.cartmanagementservice.CartManagementService" />
+      <module name="CartManagementService" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="EurekaServerApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.ecom.EurekaServer.EurekaServer.EurekaServerApplication" />
+      <module name="EurekaServer" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.ecom.EurekaServer.EurekaServer.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="OrderServiceApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.gl.orderservice.OrderServiceApplication" />
+      <module name="OrderService" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.gl.orderservice.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShipmentManagementServiceApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.example.sms.ShipmentManagementServiceApplication" />
+      <module name="Shipment-Management-Service" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.sms.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserManagementServiceApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.ecommerce.UserManagementService.UserManagementServiceApplication" />
+      <module name="UserManagementService" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.ecommerce.UserManagementService.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="inventoryManagementService" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="com.oms.inventory.InventoryApplication" />
+      <module name="InventorymanagementService" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserTestsSuccess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="UserManagementService" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.ecommerce.UserManagementService.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.ecommerce.UserManagementService" />
+      <option name="MAIN_CLASS_NAME" value="com.ecommerce.UserManagementService.UserTestsSuccess" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.inventoryManagementService" />
+      <item itemvalue="Application.CartService" />
+      <item itemvalue="Application.EurekaServerApplication" />
+      <item itemvalue="Application.OrderServiceApplication" />
+      <item itemvalue="Application.ShipmentManagementServiceApplication" />
+      <item itemvalue="Application.UserManagementServiceApplication" />
+      <item itemvalue="JUnit.UserTestsSuccess" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.UserManagementServiceApplication" />
+        <item itemvalue="Application.ShipmentManagementServiceApplication" />
+        <item itemvalue="Application.OrderServiceApplication" />
+        <item itemvalue="JUnit.UserTestsSuccess" />
+        <item itemvalue="Application.EurekaServerApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9fb0c3b8-643d-4761-b78e-63c58439b913" name="Changes" comment="" />
+      <created>1758010490629</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <up
