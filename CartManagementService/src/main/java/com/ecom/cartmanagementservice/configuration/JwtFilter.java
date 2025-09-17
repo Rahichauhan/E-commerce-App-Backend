@@ -47,7 +47,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 token = authHeader.substring(7);
                 username = jwtService.extractUserName(token);
             }else{
-                if(!url.equals("web-socket")) throw new JWTException("Token verification failed - No authentication header found", HttpStatus.NOT_FOUND);
+                if(!url.equals("create-cart")) throw new JWTException("Token verification failed - No authentication header found", HttpStatus.NOT_FOUND);
                 else{
                     filterChain.doFilter(request, response);
                     return;
