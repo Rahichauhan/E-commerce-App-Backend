@@ -15,7 +15,6 @@ import com.gl.orderservice.exception.InvalidOrderOperationException;
 import com.gl.orderservice.exception.PaymentFailedException;
 import com.gl.orderservice.exception.ResourceNotFoundException;
 import com.gl.orderservice.repository.OrderRepository;
-import com.gl.orderservice.service.OrderService;
 import com.gl.orderservice.service.kafka.KafkaProducer;
 import com.gl.orderservice.util.DTOMapper;
 import lombok.RequiredArgsConstructor;
@@ -102,10 +101,11 @@ private KafkaProducer kafkaProducer;
         Order savedOrder = orderRepository.save(order);
 
 
-        ShipmentDTO shipmentDTO = new ShipmentDTO();
-        shipmentDTO.setOrderId(savedOrder.getId());
-        shipmentDTO.setAddress(savedOrder.getAddress());
-        kafkaProducer.sendDataToTopic(shipmentDTO);
+        ShipmentRequestDTO shipmentRequestDTO = new ShipmentRequestDTO();
+        shipmentRequestDTO.setOrderId(savedOrder.getId());
+        shipmentRequestDTO.setAddress(savedOrder.getAddress());
+        System.out.println("Calling kafka");
+        kafkaProducer.sendDataToTopic(shipmentRequestDTO);
 
         OrderResponseDTO response = dtoMapper.convertToDto(savedOrder, OrderResponseDTO.class);
 
@@ -189,8 +189,10 @@ private KafkaProducer kafkaProducer;
         orderRepository.save(order);
         OrderResponseDTO response = dtoMapper.convertToDto(order, OrderResponseDTO.class);
 
-        // cancelling shipment
-        shipmentService.cancelShipment(orderId);
+//        // cancelling shipment
+//        shipmentService.cancelShipment(orderId);
+    kafkaProducer.sendOrderId(orderId);
+
 
         return buildResponse("Order and shipment cancelled successfully", response, HttpStatus.OK);
     }

@@ -11,7 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ShipmentDTO {
+public class ShipmentRequestDTO {
 
     @NotNull(message = "Order ID is required")
     private UUID orderId;

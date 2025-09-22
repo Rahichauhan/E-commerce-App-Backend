@@ -4,11 +4,9 @@ import com.gl.orderservice.client.ShipmentClient;
 import com.gl.orderservice.dto.OrderRequestDTO;
 import com.gl.orderservice.dto.OrderResponseDTO;
 import com.gl.orderservice.dto.ResponseDTO;
-import com.gl.orderservice.dto.ShipmentDTO;
 import com.gl.orderservice.enums.OrderStatus;
 import com.gl.orderservice.service.OrderService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +14,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -43,7 +40,7 @@ public class OrderController {
         return ResponseEntity.ok(createdOrder);
     }
 
-    // ✅ Get Order by ID
+    //  Get Order by ID
     @GetMapping("/{orderId}")
     public ResponseEntity<ResponseDTO> getOrderById(@PathVariable @NotNull UUID orderId) {
         ResponseDTO order = orderService.getOrderById(orderId);

@@ -57,10 +57,10 @@ public class ShipmentManagementServiceController {
         return ResponseEntity.ok(shipmentManagementService.deleteShipmentById(id));
     }
 
-    @PutMapping("/cancelShipment/{orderId}")
-    public ResponseEntity<ResponseDTO> cancelShipment(@PathVariable UUID orderId) {
-        return ResponseEntity.ok(shipmentManagementService.cancelShipmentByOrderId(orderId));
-    }
+//    @PutMapping("/cancelShipment/{orderId}")
+//    public ResponseEntity<ResponseDTO> cancelShipment(@PathVariable UUID orderId) {
+//        return ResponseEntity.ok(shipmentManagementService.cancelShipmentByOrderId(orderId));
+//    }
     @GetMapping("/fetchAllShipment")public ResponseEntity<ResponseDTO>fetchAllShipments(){
         return ResponseEntity.ok(shipmentManagementService.getAllShipmentDetails());
     }

@@ -42,7 +42,7 @@ public class JwtFilter extends OncePerRequestFilter {
             String authHeader = request.getHeader("Authorization");
             String token = null;
             String username = null;
-            String url = request.getRequestURL().toString().split("/")[3];
+            String url = request.getRequestURL().toString().split("/")[4];
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 token = authHeader.substring(7);
                 username = jwtService.extractUserName(token);

@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 public class KafkaConsumer {
 
@@ -17,8 +19,19 @@ public class KafkaConsumer {
 
     @KafkaListener(topics = "order_create", groupId = "shipment-group")
     public void consumeOrderEvent(ShipmentRequestDTO order) {
+        System.out.println("Consumer called");
         shipmentManagementService.addShipmentDetails(order);
-
     }
+    @KafkaListener(
+            topics = "order_cancel",
+            groupId = "shipment-group2",
+            containerFactory = "stringKafkaListenerContainerFactory"
+    )
+    public void consumeOrderCancelEvent(String orderIdStr) {
+        orderIdStr = orderIdStr.replace("\"", "");
+        UUID orderId = UUID.fromString(orderIdStr);
+        shipmentManagementService.cancelShipmentByOrderId(orderId);
+    }
+
 
 }

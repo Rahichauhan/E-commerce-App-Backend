@@ -1,8 +1,7 @@
 package com.gl.orderservice.client;
 
-import com.gl.orderservice.config.FeignClientConfig;
 import com.gl.orderservice.dto.ResponseDTO;
-import com.gl.orderservice.dto.ShipmentDTO;
+import com.gl.orderservice.dto.ShipmentRequestDTO;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +13,7 @@ import java.util.UUID;
 public interface ShipmentClient {
 
     @PostMapping("api/shipment/addShipmentDetails")
-    void startShipment(@RequestBody ShipmentDTO shipmentDTO);
+    void startShipment(@RequestBody ShipmentRequestDTO shipmentRequestDTO);
 
     @PutMapping("/api/shipment/cancelShipment/{orderId}")
     ResponseEntity<ResponseDTO> cancelShipment(@PathVariable @NotNull UUID orderId);

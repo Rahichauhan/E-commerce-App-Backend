@@ -8,6 +8,7 @@ import com.example.sms.entity.Shipment;
 import com.example.sms.enums.ShipmentStatus;
 import com.example.sms.exception.ShipmentManagementServiceException;
 import com.example.sms.repository.ShipmentRepository;
+import com.example.sms.service.kafka.KafkaProducer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -23,7 +24,8 @@ public class ShipmentManagementServiceImpl implements ShipmentManagementService 
 
     @Autowired
     private ShipmentRepository shipmentRepository;
-
+@Autowired
+private KafkaProducer kafkaProducer;
     @Autowired
     private OrderClient orderClient;
 
@@ -99,7 +101,8 @@ public class ShipmentManagementServiceImpl implements ShipmentManagementService 
 
 
             if (statusEnum == ShipmentStatus.SHIPPED || statusEnum==ShipmentStatus.PROCESSING|| statusEnum == ShipmentStatus.DELIVERED || statusEnum == ShipmentStatus.CANCELLED) {
-                orderClient.setOrderStatus(shipment.getOrderId(), statusEnum);
+//                orderClient.setOrderStatus(shipment.getOrderId(), statusEnum);
+               kafkaProducer.sendStatus(shipment.getOrderId(),statusEnum);
             }
 
             return buildResponse("Shipment status updated successfully", shipment, HttpStatus.OK);

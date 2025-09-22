@@ -5,72 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9fb0c3b8-643d-4761-b78e-63c58439b913" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/oms-backend-new12.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/mvnw" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/src/main/java/com/ecom/EurekaServer/EurekaServer/EurekaServerApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EurekaServer/src/test/java/com/ecom/EurekaServer/EurekaServer/EurekaServerApplicationTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/NotificationService/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/NotificationService/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/kafka/KafkaProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/E-Commerce Project.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/oms-backend-new1.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CartManagementService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/CartManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/CartManagementService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/client/UserClient.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/service/JWTService.java" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/service/JWTService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/EurekaServer/.gitattributes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/EurekaServer/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/mvnw" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/mvnw" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/mvnw.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/mvnw.cmd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/ChatServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/ChatServerApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/client/UserClient.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/configuration/JwtFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/configuration/JwtFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/configuration/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/configuration/WebSocketConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/configuration/WebSocketConfiguration.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/controller/MessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/controller/MessageController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/controller/NotificationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/controller/NotificationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/dto/MessageDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/dto/MessageDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/dto/ResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/dto/ResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/dto/VerificationDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/dto/VerificationDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/exception/JWTException.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/exception/JWTException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/model/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/model/Message.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/JWTService.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/JWTService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/NotificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/NotificationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/kafka/KafkaConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/kafka/KafkaConsumer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/service/kafka/KafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/service/kafka/KafkaProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/AuthenticationExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/AuthenticationExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/ControllerException.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/ControllerException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/Error.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/Error.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/java/com/gl/ChatServer/util/LoggingAspect.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/java/com/gl/ChatServer/util/LoggingAspect.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/log4j2.properties" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/log4j2.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/static/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/static/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/main/resources/static/scripts.js" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/main/resources/static/scripts.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ChatServer/src/test/java/com/gl/ChatServer/ChatServerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/NotificationService/src/test/java/com/gl/ChatServer/ChatServerApplicationTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/kafka/KafkaConsumer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/config/KafkaConsumerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/configuration/JwtFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/CartManagementService/src/main/java/com/ecom/cartmanagementservice/configuration/JwtFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/OrderServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/OrderServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/client/ShipmentClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/client/ShipmentClient.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/controller/OrderController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/controller/OrderController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/dto/ShipmentDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/dto/ShipmentRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/OrderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/OrderService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/OrderServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/OrderServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/kafka/KafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/java/com/gl/orderservice/service/kafka/KafkaProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderServiceManagement/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/OrderServiceManagement/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/controller/ShipmentManagementServiceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/controller/ShipmentManagementServiceController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/ShipmentManagementServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/ShipmentManagementServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/kafka/KafkaConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/kafka/KafkaConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/kafka/KafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/java/com/example/sms/service/kafka/KafkaProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shipment-Management-Service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Shipment-Management-Service/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagementService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagementService/src/main/java/com/ecommerce/UserManagementService/UserManagementServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/src/main/java/com/ecommerce/UserManagementService/UserManagementServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagementService/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagementService/src/test/java/com/ecommerce/UserManagementService/UserTestsSuccess.java" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagementService/src/test/java/com/ecommerce/UserManagementService/UserTestsSuccess.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/log/ErrorLog.log" beforeDir="false" afterPath="$PROJECT_DIR$/log/ErrorLog.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -88,9 +39,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 1
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
   <component name="ProjectId" id="32m0Ybw7DiBOyf2fInnhgtKo03a" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -111,12 +62,13 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "Merging master",
+    "git-widget-placeholder": "master",
     "last_opened_file_path": "C:/Users/rahi.pramodsingh/Downloads/oms-backend-new12"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.UserManagementServiceApplication">
+  <component name="RunManager" selected="Application.OrderServiceApplication">
     <configuration name="CartService" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="com.ecom.cartmanagementservice.CartManagementService" />
       <module name="CartManagementService" />
@@ -209,11 +161,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.UserManagementServiceApplication" />
-        <item itemvalue="Application.ShipmentManagementServiceApplication" />
         <item itemvalue="Application.OrderServiceApplication" />
-        <item itemvalue="JUnit.UserTestsSuccess" />
+        <item itemvalue="Application.ShipmentManagementServiceApplication" />
+        <item itemvalue="Application.UserManagementServiceApplication" />
         <item itemvalue="Application.EurekaServerApplication" />
+        <item itemvalue="JUnit.UserTestsSuccess" />
       </list>
     </recent_temporary>
   </component>
@@ -223,4 +175,8 @@
       <created>1758010490629</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <up
+      <updated>1758010490629</updated>
+    </task>
+    <servers />
+  </component>
+</project>
