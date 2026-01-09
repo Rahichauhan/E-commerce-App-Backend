@@ -62,13 +62,12 @@ public class OrderController {
         return ResponseEntity.ok(orders);
     }
 
-    // ✅ Cancel an order
-    @PutMapping("/{orderId}/cancel")
-    @PreAuthorize("hasAuthority('USER')")
     public ResponseEntity<ResponseDTO> cancelOrder(@PathVariable @NotNull UUID orderId) {
+        System.out.println("Cancel called for orderId: " + orderId);
         ResponseDTO cancelledOrder = orderService.cancelOrder(orderId);
         return ResponseEntity.ok(cancelledOrder);
     }
+
 
     // ✅ Update order status
     @PutMapping("/{orderId}/setStatus")

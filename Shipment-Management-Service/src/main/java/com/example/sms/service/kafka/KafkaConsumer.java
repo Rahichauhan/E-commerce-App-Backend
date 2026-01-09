@@ -24,7 +24,7 @@ public class KafkaConsumer {
     }
     @KafkaListener(
             topics = "order_cancel",
-            groupId = "shipment-group2",
+            groupId = "shipment-group",
             containerFactory = "stringKafkaListenerContainerFactory"
     )
     public void consumeOrderCancelEvent(String orderIdStr) {
